@@ -39,7 +39,7 @@ $CapstoneUrl = "https://github.com/hashcat26/capstone.git"
 $BucketUrl = "https://github.com/hashcat26/bucket"
 $MirrorUrl = "https://mirror.freedif.org/CTAN/systems/win32/miktex/tm/packages"
 $BaseUrl = "https://raw.githubusercontent.com/hashcat26"
-$FileUrl = "capstone/master/configs/dependency.json"
+$FileUrl = "capstone/master/configurations/dependency.json"
 
 # ==================================================
 # CAPSTONE SETUP
@@ -157,6 +157,7 @@ Function Install-Repository {
     Invoke-Expression "git remote add origin $CapstoneUrl"
     Invoke-Expression "git fetch origin"
     Invoke-Expression "git checkout --force master"
+    Invoke-Expression "git lfs pull origin master"
 
     $UserName = Read-Host "Enter your GitHub username"
     $UserEmail = Read-Host "Enter your GitHub email"
@@ -696,7 +697,7 @@ If ($RemoveMode) {
     $VarList = "CAPSTONE_ROOT", "XDG_CONFIG_HOME", "NODE_OPTIONS"
     $VarList += "SCOOP_PATH"
 
-    $ItemFilter = "capstone.ps1", "outputs"
+    $ItemFilter = "capstone.ps1", "outputs", "programs"
     $ItemList = Get-ChildItem $CapstoneRoot -Exclude $ItemFilter -Force
 
     ForEach ($AppEntry In $AppList) {
