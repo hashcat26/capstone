@@ -156,8 +156,8 @@ Function Install-Repository {
     Invoke-Expression "git init --initial-branch master"
     Invoke-Expression "git remote add origin $CapstoneUrl"
     Invoke-Expression "git fetch origin"
+    Invoke-Expression "git lfs install --local"
     Invoke-Expression "git checkout --force master"
-    Invoke-Expression "git lfs pull origin master"
 
     $UserName = Read-Host "Enter your GitHub username"
     $UserEmail = Read-Host "Enter your GitHub email"
