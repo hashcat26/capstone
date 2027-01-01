@@ -1,0 +1,5 @@
+[lint]
+ignore = [
+    "SIM102",
+    "SIM103"
+]

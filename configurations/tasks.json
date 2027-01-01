@@ -1,0 +1,61 @@
+{
+    // TERMINAL
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "powershell: run",
+            "detail": "runs the active ps script in the editor",
+            "type": "shell",
+            "command": "powershell",
+            "args": ["-f", "${file}"],
+            "group": "test",
+            "icon": {"id": "run"},
+            "presentation": {"focus": true, "clear": true},
+            "options": {"cwd": "${fileWorkspaceFolder}", "shell": {"executable": "powershell"}}
+        },
+        {
+            "label": "python: run",
+            "detail": "runs the active py script in the editor",
+            "type": "shell",
+            "command": "python",
+            "args": ["-t", "${file}"],
+            "group": "test",
+            "icon": {"id": "run"},
+            "presentation": {"focus": true, "clear": true},
+            "options": {"cwd": "${fileWorkspaceFolder}", "shell": {"executable": "powershell"}}
+        },
+        {
+            "label": "batch: run",
+            "detail": "runs the active bat script in the editor",
+            "type": "shell",
+            "command": "cmd",
+            "args": ["/q", "/c", "${file}"],
+            "group": "test",
+            "icon": {"id": "run"},
+            "presentation": {"focus": true, "clear": true},
+            "options": {"cwd": "${fileWorkspaceFolder}", "shell": {"executable": "powershell"}}
+        },
+        {
+            "label": "bash: run",
+            "detail": "runs the active sh script in the editor",
+            "type": "shell",
+            "command": "bash",
+            "args": ["-l", "-i", "${file}"],
+            "group": "test",
+            "icon": {"id": "run"},
+            "presentation": {"focus": true, "clear": true},
+            "options": {"cwd": "${fileWorkspaceFolder}", "shell": {"executable": "powershell"}}
+        },
+        {
+            "label": "nush: run",
+            "detail": "runs the active nu script in the editor",
+            "type": "shell",
+            "command": "nu",
+            "args": ["${file}"],
+            "group": "test",
+            "icon": {"id": "run"},
+            "presentation": {"focus": true, "clear": true},
+            "options": {"cwd": "${fileWorkspaceFolder}", "shell": {"executable": "powershell"}}
+        }
+    ]
+}

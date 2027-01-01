@@ -1,0 +1,2157 @@
+%% LyX 2.3.2-2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[english]{upeeei}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\usepackage[active]{srcltx}
+\usepackage{float}
+\usepackage{units}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[table]{xcolor} % for table colors
+
+% Custom Gantt chart shorthand commands
+\newcommand{\gP}{\rowcolor{black!75}}   % Phase Header (Dark)
+\newcommand{\gH}{\rowcolor{gray!15}}    % Sub-Header (Light Gray)
+\newcommand{\gC}{\cellcolor{cyan!65}}   % Chauncie
+\newcommand{\gG}{\cellcolor{green!55}}  % Dwight
+\newcommand{\gR}{\cellcolor{red!60}}    % Kylle
+\newcommand{\gY}{\cellcolor{yellow!75}} % All Members
+\newcommand{\gB}{\cellcolor{blue!20}}   % Recurring Tasks
+\usepackage{units}
+\usepackage{parskip}
+\usepackage{graphicx}
+% \usepackage{subfigure}
+\usepackage{url}  
+%\usepackage{stfloats}  
+\usepackage{amsmath}   
+\usepackage{array}
+\usepackage{caption}
+\usepackage{afterpage}
+\usepackage{textcomp}
+\usepackage{lscape}
+\usepackage{stfloats}
+\usepackage{hyphenat}
+\usepackage[hidelinks]{hyperref}
+\usepackage{makeidx}
+\usepackage{amssymb}
+%\usepackage{underscore}
+\fnbelowfloat
+\usepackage{times}
+\usepackage{multirow}
+\usepackage{enumitem}
+%\usepackage{float}
+\usepackage{circuitikz}
+\usepackage[backend=bibtex,bibstyle=ieee,citestyle=numeric-comp]{biblatex}
+\addbibresource{bibfile.bib}
+\usepackage{pgfplots}
+%\usepackage{arydshln}
+\pgfplotsset{width=7cm,compat=1.5.1}
+\renewcommand*{\bibfont}{\small}
+
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\newcommand\ddfrac[2]{\frac{\displaystyle #1}{\displaystyle #2}}
+\pgfplotsset{compat=1.14}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+\providecommand{\LyX}{L\kern-.1667em\lower.25em\hbox{Y}\kern-.125emX\@}
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+\@ifundefined{showcaptionsetup}{}{%
+ \PassOptionsToPackage{caption=false}{subfig}}
+\usepackage{subfig}
+\makeatother
+
+\usepackage{babel}
+\begin{document}
+%%% UP EEEI undergraduate project template
+%% v0.1 by Louis P. Alarcon 11/22/2011
+%%
+%% LyX template - use with the following files:
+%% 	uct10_new.clo, uct11_new.clo, uct12_new.clo, upeeei.cls, upeeei.layout
+%%
+
+%% Place project title here
+\title{Cascading-Failure Mitigation in Power Transmission Networks via Criticality-Weighted Physics-Guided Reinforcement Learning for Coordinated Line Switching and Generator Redispatch}
+
+%%
+%% Author information
+
+\author{
+  Dwight Christian F. Dolatre\\
+  2021-01231\\
+  \emph{BS Electronics Engineering}
+  \and
+  Chauncie A. Favis\\
+  2023-04252\\
+  \emph{BS Electrical Engineering}
+  \and
+  Kylle Jeri R. Bañgalan\\
+  2022-10669\\
+  \emph{BS Electrical Engineering}
+}
+
+%%
+%% Month and year of submission/graduation
+\degreeyear{2026} 
+\degreesemester{December} 
+
+% Put your advisers here:
+\chair{Adonis Emmanuel DC. Tio}
+\numberofmembers{1}
+
+\field{Electrical/Computer/Electronics and Communications Engineering} 
+\campus{Diliman} 
+
+\maketitle
+
+% uncomment the following four lines once you need to submit your approved 198/199 manuscript after the final assessment
+\newgeometry{verbose,tmargin=0.5in,bmargin=1in,lmargin=0.5in,rmargin=0.5in}
+\input{198_199_frontmatter/Page1_UP_IPR_Disclosure_Form}
+\input{198_199_frontmatter/Approval_Form}
+\input{198_199_frontmatter/Page2_UP_Permissions_Page}
+\input{198_199_frontmatter/Acknowledgement}
+\restoregeometry
+
+\begin{abstract}
+\noindent\hspace*{1.5em}Cascading failures in power transmission networks occur when disturbances redistribute power flows and trigger sequential branch overloads, potentially culminating in regional blackouts. While physics-guided deep reinforcement learning (RL) has emerged as an effective framework for learning real-time remedial control policies, conventional loading-based reward formulations treat all transmission lines uniformly, ignoring disparities in their structural and electrical criticality to overall grid stability. This study proposes a criticality-weighted risk-margin formulation within a physics-guided deep RL framework to investigate whether explicitly incorporating offline line importance into the reward objective enhances cascading-failure mitigation. 
+
+\noindent\hspace*{1.5em}Formulated as a Markov decision process, the framework employs a double dueling deep Q-network to coordinate a hybrid action space of discrete transmission-line switching (disconnections, reconnections, and do-nothing) and discretized active-power generator redispatch under operational ramp and cooldown constraints, with power transfer distribution factors (PTDF) and line outage distribution factors (LODF) guiding exploration. To address uniform line weighting, three static offline weighting schemes are developed and compared against the uniform baseline: (i) a topological scheme derived from multigraph N-1 islanding detection and changes across betweenness, closeness, and current-flow betweenness centralities; (ii) an electrical scheme derived from N-1 AC contingency simulations using a hybrid performance index combining voltage and active-power-flow indices; and (iii) a composite scheme integrating both structural and electrical criticality. All schemes apply baseline-offset and mean-1 normalization, and are embedded into the risk-margin reward term, penalizing overloads on critical corridors more severely, while keeping the network architecture, PTDF/LODF-guided exploration, and uniform switching costs fixed.
+  
+\noindent\hspace*{1.5em}Implemented in Grid2Op and evaluated on the 36-bus (59-line) test system benchmark across varying switching-cost penalties, all three weighted agents are benchmarked against the uniform-weight RL baseline in terms of average survival time, action-type distribution, and average action diversity.
+
+\abstractsignature\end{abstract}
+
+\begin{frontmatter} 
+\setlength{\parskip}{0pt}
+\tableofcontents{}
+\listoffigures
+\listoftables
+\end{frontmatter} 
+
+\def\MASTERDOC{true}
+\cleardoublepage{}
+
+\chapter{Introduction\label{cha:Introduction}}
+
+\section{Background}
+\label{sec:intro_background}
+
+\noindent\hspace*{1.5em}
+Power transmission networks carry electricity from generators to
+consumers through interconnected transmission lines and substations.
+Their interconnection allows power to reach demand through multiple
+paths, but it also allows a disturbance in one part of the network
+to affect other parts. When a transmission line trips, the power
+previously flowing through it redistributes across the remaining
+network. Some branches may exceed their thermal limits and trip,
+causing further redistribution. This sequence of dependent failures
+is known as a cascading failure and can eventually interrupt supply
+over a wide area~\cite{ref1}.
+
+\noindent\hspace*{1.5em}
+Equipment failures and extreme weather can initiate disturbances,
+while heavily loaded operating conditions can reduce the available
+margin for responding to them~\cite{ref1}\cite{ref4}.
+Operators can relieve overloads by switching transmission lines
+or adjusting generator outputs. Line switching changes the paths
+available for power flow, while generator redispatch changes the
+power injected at different locations. However, an action that
+relieves one overloaded line can increase loading elsewhere.
+The operating challenge is therefore to provide immediate relief
+while preserving the network's ability to withstand subsequent
+conditions~\cite{ref1}.
+
+
+\section{Reinforcement Learning for Grid Operation}
+\label{sec:intro_rl}
+
+\noindent\hspace*{1.5em}
+Conventional optimization methods determine corrective
+actions using network models and operating constraints.
+These methods can evaluate how switching configurations
+and generation adjustments affect the grid. Their
+computational demands increase, however, when many possible
+configurations and sequences of decisions must be examined.
+During time-sensitive operation, this can make it difficult
+to identify suitable actions within the available decision
+time~\cite{ref1}\cite{ref4}\cite{ref5}.
+
+\noindent\hspace*{1.5em}
+Reinforcement learning (RL) offers an approach to this
+sequential decision problem by learning a decision policy
+through repeated simulations before evaluation. During
+training, an agent observes the grid state, selects an
+action, and receives a reward based on the resulting
+conditions. This interaction is commonly formulated as a
+Markov decision process (MDP), which describes states,
+actions, state transitions, and rewards. By learning to
+maximize cumulative reward, the agent can account for
+outcomes that develop after several decisions, including
+whether the grid continues operating following an
+intervention~\cite{ref1}\cite{ref12}.
+
+\noindent\hspace*{1.5em}
+Learning such a policy requires the agent to explore
+different actions. Early in training, a randomly selected
+line opening can worsen an overload and terminate an
+episode before the agent experiences a longer sequence
+of operating conditions. This is particularly relevant
+in transmission networks, where switching one branch
+can affect flows throughout the grid. Dwivedi et
+al.~\cite{ref1} address this difficulty using physics-guided
+RL. The Power Transfer Distribution Factor (PTDF)
+estimates flow changes associated with generation
+adjustments, while the Line Outage Distribution Factor
+(LODF) estimates redistribution following a line removal.
+These estimates guide exploration toward promising
+actions within a double dueling deep Q-network (D3QN)
+framework.
+
+
+\section{Line Criticality and Weighting}
+\label{sec:intro_line_criticality}
+
+\noindent\hspace*{1.5em}
+Physics guidance helps identify actions worth exploring,
+while the reward determines which outcomes the agent
+learns to favor. In the framework of~\cite{ref1}, the
+loading component encourages the agent to maintain
+margins below transmission-line thermal limits. Each
+line receives the same coefficient, so two lines with
+the same loading ratio contribute equally to that
+component. Their contributions therefore depend on
+their loading levels without an explicit distinction
+based on the consequences of losing them.
+
+\noindent\hspace*{1.5em}
+Lines operating at similar loading levels can nevertheless
+have different roles in the network. Removing one may
+leave several alternative connections available, while
+removing another may separate part of the grid or cause
+severe voltage deviations and loading elsewhere.
+Line criticality describes the severity of these outage
+consequences. Coelho et al.~\cite{ref9} assess the
+topological effects of line removal through changes in
+bus centrality. Tadesse et al.~\cite{ref10} assess the
+electrical effects using voltage and active-power-flow
+performance indices. Together, these approaches describe
+both the network connections affected and the operating
+conditions that follow an outage.
+
+\noindent\hspace*{1.5em}
+These differences can be reflected in the reward through
+line weights. A weight is a multiplier that determines
+how strongly a line's loading margin contributes to the
+reward. Giving a critical line more weight encourages the agent to keep its loading farther below its limit. The agent may already learn some outage
+consequences through interaction, but explicit weighting
+provides that information directly in the loading
+objective. This raises the question of how such
+priorities affect the actions learned and the grid's
+ability to continue operating.
+
+
+\section{Overview of the Proposed Study}
+\label{sec:intro_proposed_study}
+
+\noindent\hspace*{1.5em}
+This study adopts the physics-guided RL framework
+of~\cite{ref1} and modifies its line-loading reward using
+fixed criticality weights. Three weighting schemes are
+considered. Topological weights use outage-induced changes
+in betweenness, closeness, and current-flow betweenness
+centrality~\cite{ref9}. Electrical weights use the Voltage
+Performance Index (\(PI_v\)) and Active-Power Flow Performance
+Index (\(PI_p\)) to assess post-outage voltage deviations
+and branch loading~\cite{ref10}. Composite weights combine
+the topological and electrical assessments.
+
+\noindent\hspace*{1.5em}
+The weights are computed offline before agent training and
+remain fixed during an episode. Each weighting scheme is
+introduced into the loading term while retaining the
+underlying agent architecture and physics-guided framework.
+The available decisions include line disconnection,
+line reconnection, predefined generator-redispatch adjustments,
+and doing nothing.
+
+\noindent\hspace*{1.5em}
+The investigation uses the Grid2Op 36-bus test system, with 59 transmission lines. The three weighted agents are compared with
+the existing uniform-weight baseline under matched scenarios
+and switching-cost levels. Average survival time, action-type distribution, and average action diversity
+are examined to determine how accounting for line importance
+affects cascading-failure mitigation and corrective decisions.
+
+
+
+\cleardoublepage{}
+
+\chapter{Related Work\label{cha:RRW}}
+
+\noindent\hspace*{1.5em}
+Relieving an overload can change the conditions elsewhere in a
+transmission network. Selecting a remedial action therefore requires
+considering both its immediate effect and the grid conditions that
+follow. Existing approaches address this challenge through optimization,
+heuristics, and machine learning. This chapter compares their decision
+methods, available actions, objectives, test systems, use of
+sensitivities, and treatment of line criticality. The discussion
+then identifies the reward modification investigated in this study.
+
+
+\section{Decision Method}
+\label{sec:rw_decision_method}
+
+\noindent\hspace*{1.5em}
+Optimization methods determine actions by solving an operating problem
+with explicit physical constraints. Dai et al.~\cite{ref2} incorporate
+cascading-risk information into security-constrained optimal power flow.
+To reduce the effort of evaluating switching combinations, Hussain et
+al.~\cite{ref4} and Babaeinejadsarookolaee et al.~\cite{ref8} use
+heuristics that identify promising candidates. Bugaje et
+al.~\cite{ref5} take a learning-based approach, training neural
+networks on previously solved switching cases. This moves part of
+the computation into training, although the resulting predictions
+depend on the operating conditions represented in the training data.
+
+\noindent\hspace*{1.5em}
+Reinforcement learning (RL) learns from sequences of decisions and
+their outcomes. Cui et al.~\cite{ref6} use interior-point policy
+optimization to account for safety constraints. Matavalam et
+al.~\cite{ref7} use asynchronous advantage actor-critic learning
+with a curriculum that gradually increases training difficulty.
+Lan et al.~\cite{ref13} initialize a dueling deep Q-network (DQN)
+through imitation learning. Dwivedi et al.~\cite{ref1} use a
+physics-guided double dueling DQN, with a related workshop
+paper~\cite{ref11} examining line-switching decisions. These
+approaches show that learning performance depends on how the agent
+is trained, guided, and supplied with operating information.
+
+
+\section{Mitigation Actions}
+\label{sec:rw_mitigation_actions}
+
+\noindent\hspace*{1.5em}
+Line switching changes the paths available for power transfer,
+while generator redispatch changes the power injected into the
+network. Dwivedi et al.~\cite{ref1} combine these actions,
+and Cui et al.~\cite{ref6} also include busbar switching.
+Topology changes receive greater emphasis in the neural-network
+method of Bugaje et al.~\cite{ref5} and the RL approaches
+of~\cite{ref7}\cite{ref11}\cite{ref13}. Busbar reconfiguration
+in~\cite{ref7}\cite{ref8}\cite{ref13} changes the connections
+within substations, providing additional ways to redistribute flows.
+
+\noindent\hspace*{1.5em}
+The timing and extent of intervention also differ. Dai et
+al.~\cite{ref2} use preventive redispatch, while Hussain et
+al.~\cite{ref4} evaluate corrective switching alongside
+redispatch and load shedding. Access to these different actions
+affects the operating outcomes each method can achieve. The present
+study uses the action space of~\cite{ref1}, consisting of line
+disconnection, reconnection, predefined redispatch adjustments,
+and doing nothing. At most one remedial action is executed per
+simulation time step.
+
+
+\section{Problem and Objective}
+\label{sec:rw_problem_objective}
+
+\noindent\hspace*{1.5em}
+A successful switching decision can be defined in several ways.
+Numan et al.~\cite{ref3} review its benefits for flexibility,
+congestion relief, and economic operation. Bugaje et
+al.~\cite{ref5} seek economical configurations that can be
+selected quickly, while Cui et al.~\cite{ref6} and
+Babaeinejadsarookolaee et al.~\cite{ref8} target overload
+relief. Lan et al.~\cite{ref13} emphasize available transfer
+capability over time. These objectives explain why methods with
+similar actions may use different rewards and evaluation measures.
+
+\noindent\hspace*{1.5em}
+Cascading-failure mitigation places greater emphasis on continued
+operation following disturbances. Grid survival is central
+to~\cite{ref1}\cite{ref7}\cite{ref11} and forms part of the
+benchmark discussed by Marot et al.~\cite{ref12}.
+Dai et al.~\cite{ref2} assess expected demand loss, while
+Hussain et al.~\cite{ref4} evaluate reductions in load shedding.
+Coelho et al.~\cite{ref9} and Tadesse et al.~\cite{ref10}
+instead assess individual outage severity. These measures provide
+complementary evidence, but improvements in one objective do not
+automatically establish improvements in another.
+
+
+\section{Network and Test System}
+\label{sec:rw_test_system}
+
+\noindent\hspace*{1.5em}
+The evaluation network affects both the difficulty of selecting
+actions and the conclusions supported by the results.
+Dwivedi et al.~\cite{ref1}\cite{ref11} use the Grid2Op
+36-bus test system and IEEE 118-bus systems. Cui et al.~\cite{ref6}
+evaluate a regional 13-substation network and IEEE 118-bus system,
+while~\cite{ref7}\cite{ref13} use the IEEE 14-bus system.
+The competition discussed in~\cite{ref12} uses an IEEE
+118-bus-based network. Larger switching tests include the Polish
+2383-bus and synthetic Texas grids~\cite{ref4} and the PEGASE
+1354-bus system~\cite{ref8}.
+
+\noindent\hspace*{1.5em}
+Criticality assessment has also been demonstrated on ACTIVSg200
+and ACTIVSg2000~\cite{ref2}, ITAIPU 11-bus and IEEE
+39-bus~\cite{ref9}, and the Ethiopian extra-high-voltage
+network~\cite{ref10}. Applying their assessment methods to
+another grid requires checking the network representation and
+operating assumptions. This study uses the Grid2Op
+36-bus test system, 59-branch network to support a comparison with
+the existing uniform-weight baseline under matched conditions.
+
+
+\section{Sensitivity-Based Guidance}
+\label{sec:rw_sensitivity_guidance}
+
+\noindent\hspace*{1.5em}
+Evaluating every possible action through detailed simulation can
+require considerable computation. Power-flow sensitivities provide
+an approximate indication of the changes an action may cause.
+The Power Transfer Distribution Factor (PTDF) estimates flow
+changes caused by generation adjustments, while the Line Outage
+Distribution Factor (LODF) estimates flow redistribution following
+a line removal. Dwivedi et al.~\cite{ref1} incorporate these
+relationships into their physics-guided framework, with the
+workshop paper~\cite{ref11} focusing on LODF-guided exploration.
+
+\noindent\hspace*{1.5em}
+Hussain et al.~\cite{ref4} similarly use LODF estimates to
+shortlist switching candidates before optimal power-flow
+evaluation. Babaeinejadsarookolaee et al.~\cite{ref8} use
+breaker-position sensitivities to estimate changes in a loading
+objective. These methods reduce the search effort by directing
+attention toward promising actions. Their estimates depend on
+the operating point and modeling assumptions, so detailed
+evaluation remains important. The present study retains the
+guidance in~\cite{ref1} while investigating how the loading
+reward values the resulting grid conditions.
+
+
+\section{Line Criticality and Weighting}
+\label{sec:rw_line_criticality}
+
+\noindent\hspace*{1.5em}
+Loading-margin rewards encourage an agent to maintain distance
+from thermal limits. Common coefficients are used to aggregate
+these margins in~\cite{ref1}\cite{ref11}\cite{ref13}.
+The loading component of the main study can be expressed
+as~\cite{ref1}
+\begin{equation}
+    r_{\mathrm{loading}}[n]
+    =
+    \sum_{\ell=1}^{L}
+    \left(1-\rho_{\ell}^{2}[n]\right),
+    \label{eq:baseline_loading_reward}
+\end{equation}
+
+\noindent\hspace*{1.5em}
+where \(L\) is the number of branches and
+\(\rho_{\ell}[n]\) is branch current divided by its thermal
+current limit at time step \(n\). The complete reward also
+accounts for operating costs and failure-related penalties.
+Within this loading component, two equally loaded lines
+contribute equally, even when their outages would have
+different consequences.
+
+\noindent\hspace*{1.5em}
+Line-specific coefficients serve different purposes elsewhere.
+Bugaje et al.~\cite{ref5} penalize switching deviations from
+a base configuration, while~\cite{ref8} normalizes currents
+by branch ratings. Dai et al.~\cite{ref2} use a Risk
+Sensitivity Index to allocate preventive flow restrictions.
+The quantity being weighted therefore determines the meaning
+of the resulting line priority.
+
+\noindent\hspace*{1.5em}
+Outage consequences can be assessed structurally and electrically.
+Coelho et al.~\cite{ref9} measure changes in betweenness (\(C_B\)),
+closeness (\(C_C\)), and current-flow betweenness (\(C_{CFB}\)) centrality after line
+removal. Their graph captures connectivity and path changes,
+while electrical loading requires additional information.
+Tadesse et al.~\cite{ref10} provide electrical measures
+through the Voltage Performance Index (\(PI_v\)) and
+Active-Power Flow Performance Index (\(PI_p\)). Their combined
+index summarizes steady-state outage severity. Together,
+these assessments provide candidate measures of line importance,
+whose usefulness as RL reward weights requires experimental
+evaluation.  Studies in ~\cite{ref2}\cite{ref9}\cite{ref10} assessed line criticality without using reinforcement learning.
+
+
+\section{Summary and Research Gap}
+\label{sec:rw_summary_gap}
+
+\noindent\hspace*{1.5em}
+The reviewed work provides methods for selecting remedial
+actions and assessing outage consequences. The loading reward in [1] gives every line the same weight, regardless of its criticality.
+Although the agent may learn outage consequences through
+interaction, that reward component directly distinguishes
+lines only through their loading ratios. The studies reviewed here use line criticality to rank outages or set operating limits, leaving open how it might influence the corrective actions an RL agent learns.
+
+\noindent\hspace*{1.5em}
+This study adopts the agent framework from~\cite{ref1} and
+adapts the measures in~\cite{ref9}\cite{ref10} to derive
+fixed topological, electrical, and composite weights.
+Comparison with the existing uniform-weight baseline examines
+their effects on average survival time, action-type distribution, and
+average action diversity. The investigation is limited to the
+36-bus test system simulation and the representativeness of the
+offline weights.
+\cleardoublepage{}
+
+
+
+\chapter{Problem Statement and Objectives \label{cha:ProbStatement}}
+
+\section{Problem Statement}
+\noindent\hspace*{1.5em}
+Cascading failures in power transmission networks occur when local disturbances force power flows to redistribute across neighboring corridors, triggering sequential thermal overloads that can escalate into regional blackouts \cite{ref1}. Although classical optimization methods such as mixed-integer linear programming (MILP) and security-constrained optimal power flow (SCOPF) can compute corrective switching and generator redispatch schedules, their combinatorial complexity and non-convex AC power-flow constraints render multi-stage real-time execution intractable during fast-evolving emergencies \cite{ref1}\cite{ref14}. Deep reinforcement learning (RL) overcomes online latency by learning sequential look-ahead control policies offline, and physics-guided RL further improves sample efficiency by embedding linear power-flow sensitivity factors such as power transfer distribution factors (PTDF) and line outage distribution factors (LODF) to avoid inefficient random exploration \cite{ref1}. However, existing physics-guided RL frameworks employ uniform risk-margin reward formulations ($w_\ell = 1$), treating every transmission line as equally critical regardless of its structural role or post-contingency impact on overall grid stability. Meanwhile, graph-theoretic contingency studies demonstrate that outage-induced centrality changes and islanding detection capture global topological bottlenecks \cite{ref9}, while electrical contingency analyses show that voltage and active-power-flow performance indices ($\text{PI}_v$, $\text{PI}_p$) quantify severe post-outage voltage degradation and thermal overload propagation \cite{ref10}; yet both remain static ranking tools without automated sequential control. Consequently, it remains an open question whether incorporating offline topological, electrical, or composite line-criticality weights into the physics-guided RL reward improves cascading-failure mitigation and survivability over uniform weighting without introducing adverse control-effort trade-offs.
+
+\section{Objectives of the Project}
+\label{section:sec_obj}
+
+\subsection{General Objective}
+\noindent\hspace*{1.5em}The general objective of this project is to design, implement, and evaluate a criticality-weighted physics-guided reinforcement learning (RL) framework for cascading-failure mitigation on the Grid2Op 36-bus (59-line) test system by integrating offline topological centrality measures and electrical performance indices into the agent's reward formulation.
+
+\subsection{Specific Objectives}
+To achieve the general objective within the 15-week timeframe, the study pursues four specific objectives:
+\begin{enumerate}
+    \item \textbf{Topological Criticality Weighting:} Model the 36-bus test system (59-line) network as an undirected multigraph and derive a normalized topological line-weight vector ($\mathbf{w}^{\text{topo}}$) using $N{-}1$ islanding detection and changes across Betweenness ($C_B$), Closeness ($C_C$), and Current-Flow Betweenness ($C_{\text{CFB}}$) centralities \cite{ref9}, assigning maximum criticality ($1.0$) to branches whose removal disconnects the network.
+    \item \textbf{Electrical Criticality Weighting:} Perform offline $N{-}1$ AC power-flow contingency simulations across the 576 scenarios to derive a normalized electrical line-weight vector ($\mathbf{w}^{\text{elec}}$) from the hybrid performance index ($\text{PI}_h = \text{PI}_v + \text{PI}_p$) \cite{ref10}, assigning maximum criticality ($1.0$) to outages resulting in islanding or AC power-flow non-convergence.
+    \item \textbf{Composite Weighting and Reward Integration:} Synthesize a composite structural--electrical weight vector ($\mathbf{w}^{\text{comp}}$), apply uniform baseline-offset and mean-1 normalization across all three weighting schemes to preserve baseline reward scaling, and embed each vector into the risk-margin reward term ($\sum_{\ell=1}^{L}w_\ell (1 - \rho_\ell^2[n])$) while keeping the Double Dueling DQN architecture, PTDF/LODF-guided exploration, and uniform switching cost ($c_\ell^{\text{line}} = 1$) fixed.
+    \item \textbf{Training and Comparative Benchmarking:} Train all three weighted RL agents (Topological, Electrical, and Composite) under identical training scenarios and compute budgets across varying line-switching cost penalties ($\mu_{\text{line}} \in \{0, 0.5, 1.0, 1.5\}$), and benchmark them against the replicated uniform-weight physics-guided RL baseline \cite{ref1} on the 32 unseen monthly test scenarios.
+\end{enumerate}
+
+\subsection{Success and Evaluation Metrics}
+\noindent\hspace*{1.5em}The technical validity and mitigation effectiveness of the proposed framework will be quantitatively assessed against the uniform-weight baseline across the 32 unseen test scenarios (each spanning $T = 8{,}062$ five-minute timesteps) using the following metrics:
+\begin{itemize}
+    \item \textbf{Average Survival Time ($\text{ST}$):} Mean number of timesteps survived before an episode failure ($n \le 8{,}062$). Higher $\text{ST}$ indicates stronger long-horizon cascade prevention.
+    \item \textbf{Action-Type Distribution:} Percentage allocation of critical-state decisions across \emph{Do-Nothing}, \emph{Line Reconnection}, \emph{Line Removal}, and \emph{Generator Redispatch}, together with cumulative switching and redispatch effort across $\mu_{\text{line}} \in \{0, 0.5, 1.0, 1.5\}$.
+    \item \textbf{Average Action Diversity:} Mean number and percentage of unique remedial actions executed per test scenario out of the 169 available discrete actions, verifying that criticality weighting preserves diverse control policies rather than collapsing into repetitive actions.
+\end{itemize}
+
+\section{Scope and Limitations}
+\label{scopes}
+
+\noindent\hspace*{1.5em}To ensure that all experimental runs, sensitivity sweeps, and analyses remain achievable within the 15-week timeframe; given an empirical offline training time of approximately 25.5 hours per agent run and 13.9 hours for complete $N{-}1$ AC contingency sweeps, the study establishes the following technical scope and methodological boundaries.
+
+\subsection{Scope}
+\begin{itemize}
+    \item All experiments are confined to the open-source Grid2Op 36-bus test system (59-line, 37-load, 22-generator)\cite{ref1}.
+    \item Line criticality weights ($\mathbf{w}^{\text{topo}}$, $\mathbf{w}^{\text{elec}}$, $\mathbf{w}^{\text{comp}}$) are injected exclusively into the risk-margin term of the reward function. The baseline Double Dueling DQN architecture, prioritized experience replay, PTDF/LODF-guided action exploration, and uniform economic switching cost ($c_\ell^{\text{line}} = 1$) are held constant so performance differences are attributable strictly to criticality weighting.
+    \item Control decisions are restricted to the 169-hybrid action space of \cite{ref1}: single-branch line switching (59 removals, 59 reconnections, and 1 do-nothing action) and 50 pre-enumerated zero-sum discretized active-power redispatch combinations ($\delta = 2\text{ MW}$) involving the five dispatchable generators with the highest ramp-rate limits, subject to individual generator ramp limits and line cooldown periods ($\tau_D = 3$, $\tau_F = 12$).
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+    \item All criticality weight vectors are precomputed once prior to RL training from the nominal 36-bus topology and training scenarios. Real-time dynamic recomputation of centrality changes or performance indices following mid-episode line outages or topological changes is excluded due to computational overhead.
+    \item The agent executes at most one discrete remedial action per critical 5-minute timestep (either line switching \emph{or} discretized generator redispatch). Simultaneous line-switching and redispatch combinations ($\mathcal{A}_{\text{line}} \times \mathcal{A}_{\text{gen}}$), continuous generator control, substation busbar splitting, energy storage control, and involuntary customer load-shedding are excluded.
+    \item Exploration candidate screening rely on DC linearized power-flow sensitivities (PTDF and LODF), which neglect reactive-power flows, line losses, and bus voltage limits during candidate filtering. Moreover, Grid2Op simulates 5-minute quasi-steady-state AC power flow, omitting sub-second electromechanical transient stability, frequency dynamics, and protection-relay timing.
+    \item Evaluation is restricted to the 36-bus test system; cross-grid generalization to larger transmission networks (such as the IEEE 118-bus system) and physical hardware factors such as SCADA/RTU telemetry latency, sensor measurement noise, and communication packet loss is not included in the scope of this 15-week study.
+\end{itemize}
+
+\cleardoublepage{}
+
+
+
+\chapter{Methodology\label{cha:Methodology}}
+\noindent\hspace*{1.5em}This chapter presents the methodology employed in developing and evaluating the proposed criticality-weighted physics-guided RL framework for cascading-failure mitigation in power transmission networks. It describes the simulation environment, criticality assessment procedures, transmission line weight formulation, integration of the resulting line weights into the physics-guided RL framework, and the experimental procedures used to evaluate the proposed approach.
+
+\section{Methodological Framework}
+\noindent\hspace*{1.5em}The study follows a six-stage methodological framework consisting of setup, validation, weighting, integration, training, and evaluation, as illustrated in Figure~\ref{fig:methodology_diagram}.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Methodology Diagram.png}
+    \caption{Overall Methodological Framework of the Study}
+    \label{fig:methodology_diagram}
+\end{figure}
+
+\noindent\hspace*{1.5em}The setup and validation stages establish the simulation environment and verify the reference implementation. The Grid2Op platform and its 36-bus test system are obtained and set up in the development environment, together with the required software dependencies. The reference implementation is then adapted to the development environment and validated to establish a reliable basis for the proposed modifications.
+
+\noindent\hspace*{1.5em}The weighting and integration stages focus on developing and incorporating transmission line criticality into the physics-guided RL framework. Electrical and topological criticality are assessed through N-1 contingency analysis using electrical performance indices and network centrality measures, respectively. The resulting scores are used to construct electrical, topological, and composite line weights, which are subsequently integrated into the line-loading component of the agent's reward function.
+
+\noindent\hspace*{1.5em}Finally, the training and evaluation stages involve training separate agents using the three weighting schemes under consistent configurations. For each weighting scheme, the best-performing model obtained from training is used for inference. The resulting agents are evaluated alongside the uniform-weight baseline on the designated test scenarios. Their performance is compared using average survival time, average action diversity, and action type distribution to assess the effectiveness of the proposed weighting schemes in mitigating cascading failures.
+
+\section{Simulation Environment}
+\noindent\hspace*{1.5em}The study uses the Grid2Op 36-bus test system as its simulation environment. It provides the power grid model, including its electrical and topological characteristics, as well as the associated simulation scenarios used to evaluate the proposed RL framework. This section describes the Grid2Op platform, its computational backend, the characteristics of the 36-bus test system, and the chronology data underlying the available simulation scenarios.
+
+\subsection{Grid2Op Testbed Platform}
+\noindent\hspace*{1.5em}Grid2Op (Grid To Operate) is an open-source simulation platform developed by Réseau de Transport d'Électricité (RTE) for studying sequential decision-making in power transmission systems. It provides an environment in which RL agents can interact with a simulated electrical grid by observing its operating conditions and executing control actions. The platform manages the progression of the simulation, updates the grid state following each action, and provides the resulting observations and rewards to the agent.
+
+\noindent\hspace*{1.5em}As illustrated in Figure~\ref{fig:environment_interaction}, the environment uses the grid information, including the network components and their operating limits, together with the generation and load profiles specified in the selected simulation scenario to establish the operating conditions of the power grid at each simulation time step. Based on the resulting grid observation, the RL agent selects and passes a control action to the environment, which applies the action and performs the corresponding power-flow calculations using its backend. Grid2Op then returns an updated observation of the grid state, the reward associated with the resulting operating condition, and a termination indicator specifying whether the simulation has ended. This exchange of actions and resulting observations and rewards allows the RL agent to interact with the environment sequentially throughout the simulation.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Environment Interaction.png}
+    \caption{Grid2Op Environment Inputs, Outputs, and Agent Interaction}
+    \label{fig:environment_interaction}
+\end{figure}
+
+\noindent\hspace*{1.5em}Grid2Op separates the management of the simulation environment from the underlying electrical computations through a modular backend architecture. The backend is responsible for performing the power-flow calculations required to evaluate the electrical operating state of the network. This separation allows different computational backends to be used within the same platform. In this study, LightSim2Grid is utilized as the backend for the Grid2Op environment.
+
+\subsection{Power-Flow Simulation Backend}
+\noindent\hspace*{1.5em}LightSim2Grid is a computational backend developed to accelerate power-flow calculations within the Grid2Op platform. It implements selected functionalities of the PandaPower package in C++, providing a faster alternative to conventional Python-based power-flow computation. Its implementation is specifically designed for integration with Grid2Op, allowing the platform to retain its simulation and agent-interaction functionalities while delegating the underlying electrical computations to LightSim2Grid.
+
+\noindent\hspace*{1.5em}For this work, the backend uses the Newton-Raphson algorithm with the KLU sparse linear solver. Newton-Raphson is an iterative method for solving the nonlinear AC power-flow equations, while KLU, developed as part of the SuiteSparse library, performs the sparse linear-system computations required during the iterative solution process. This configuration provides the AC power-flow calculations used throughout the Grid2Op simulations.
+
+\subsection{Grid2Op 36-Bus Test System}
+\noindent\hspace*{1.5em}The selected test system is the Grid2Op 36-bus network, which is derived from the larger IEEE 118-bus test system through network modifications and the addition of generators. The original IEEE 118-bus test system is illustrated in Figure~\ref{fig:ieee_118}, while the resulting Grid2Op 36-bus test system used in this study is shown in Figure~\ref{fig:grid2op_36}. It consists of 36 substations, 59 transmission lines, 22 generators, and 37 loads. These components define the network structure and electrical operating characteristics used throughout the simulation.
+
+\begin{figure}[H]
+    \centering
+    \subfloat[\label{fig:ieee_118}]{
+        \includegraphics[width=0.48\textwidth]{figures/ieee-118.png}
+    }
+    \hfill
+    \subfloat[\label{fig:grid2op_36}]{
+        \includegraphics[width=0.48\textwidth]{figures/grid2op-36.png}
+    }
+    \caption{IEEE-118 and Grid2Op-36 Bus Test Systems}
+    \label{fig:test_systems}
+\end{figure}
+
+\noindent\hspace*{1.5em}The grid model provides the electrical parameters and component interconnections required for power-flow calculations and the evaluation of remedial control actions. The transmission lines connect the substations and facilitate power transfer between different parts of the network, while the generators and loads represent the sources and demands of electrical power, respectively. This network serves as the common test environment for the criticality assessment procedures and RL experiments conducted in the study.
+
+\subsection{Simulation Scenarios and Chronology Data}
+\noindent\hspace*{1.5em}The Grid2Op 36-bus test system provides 576 simulation scenarios, referred to as chronics, which describe the time-varying operating conditions of the network. Each scenario contains generation and load setpoints for successive simulation time steps, allowing the environment to represent changes in power supply and demand throughout an episode. An episode refers to a single simulation run in which an RL agent interacts with the environment, which uses the chronology data defined in one simulation scenario. Each scenario covers approximately 28 days at a 5-minute time resolution, corresponding to a simulation horizon of 8,062 time steps. 
+
+\noindent\hspace*{1.5em}The chronology data underlying these scenarios are associated with ChroniX2Grid, a package designed to generate synthetic but realistic time series of electrical consumption, renewable generation, electricity losses, and economically dispatched generation for a given power grid. To produce these chronics, it uses resimulated renewable generation profiles obtained from sources such as Renewable Ninja and the National Renewable Energy Laboratory (NREL), as well as load and non-renewable generation data from Transmission System Operators (TSOs) and Eco2mix. These reference data are used to derive operating patterns and parameters, accounting for temporal and spatial correlations and variability in load and generation.
+
+\section{Line Criticality Assessment}
+\noindent\hspace*{1.5em}The criticality of a transmission line is determined by examining the consequences of its outage on the power system. In this study, two complementary assessment approaches are employed, namely electrical and topological criticality assessment. Both approaches follow the N-1 contingency criterion, in which each transmission line is individually removed from the network to evaluate the resulting changes in system operation or network structure.
+
+\subsection{Electrical Contingency Analysis}
+\noindent\hspace*{1.5em}Electrical criticality is evaluated through AC power-flow analysis using LightSim2Grid, a power-flow backend supported by Grid2Op. The backend performs AC power-flow calculations using the Newton-Raphson method with the KLU sparse solver, identified as the NR\_KLU solver. For each line outage, the resulting post-contingency bus voltages and branch active power flows are used to calculate the voltage performance index (\(PI_v\)) and active power flow performance index (\(PI_p\)). These indices are subsequently combined to obtain the hybrid performance index (\(PI_h\)).
+
+\subsubsection{Voltage Performance Index}
+\noindent\hspace*{1.5em}The voltage performance index measures the deviation of post-contingency bus voltage magnitudes from their specified operating values relative to their allowable voltage ranges. It captures the extent of voltage deviations across the network, with higher values indicating more severe voltage disturbances.
+
+\begin{equation}
+    PI_v =
+    \sum_{j=1}^N
+    \left(\frac{w}{2q}\right)
+    \left(
+        \frac{
+            \bigl|V_j\bigr| - \bigl|V_j^{\mathrm{sp}}\bigr|
+        }{
+            \bigl|V_j^{\max} - V_j^{\min}\bigr|
+        }
+    \right)^{2q}
+    \label{eqn:voltage_pi}
+\end{equation}
+
+where \(V_j\) is the post-contingency voltage magnitude at bus \(j\), \(V_j^\mathrm{sp}\) is its specified voltage magnitude under normal operating conditions, and \(V_j^{\max}\) and \(V_j^{\min}\) are its maximum and minimum allowable voltage magnitudes, respectively. The parameter \(N\) denotes the total number of buses, \(w\) is a non-negative weighting factor (\(w=1\)), and \(q\) is the penalty function exponent (\(q=1\)).
+
+\subsubsection{Active Power Flow Performance Index}
+\noindent\hspace*{1.5em}The active power flow performance index measures the deviation of post-contingency branch active power flows relative to their respective rated capacities. It quantifies the loading conditions across the transmission network, with higher values indicating greater deviations from the branches' rated operating capacities.
+
+\begin{equation}
+    PI_p =
+    \sum_{i=1}^L
+    \left(\frac{w}{2q}\right)
+    \left(
+        \frac{P_i}{P_i^{\max}}
+    \right)^{2q}
+    \label{eqn:power_pi}
+\end{equation}
+
+where \(P_i\) is the post-contingency active power flow through branch \(i\), \(P_i^{\max}\) is its maximum active power flow capacity, and \(L\) is the total number of branches. The parameters \(w\) and \(q\) retain the same definitions and values used in the voltage performance index.
+
+\subsubsection{Hybrid Performance Index}
+\noindent\hspace*{1.5em}The hybrid performance index combines the voltage and active power flow performance indices into a single measure of electrical contingency severity. It is calculated as the sum of the two performance indices.
+
+\begin{equation}
+    PI_h =
+    PI_v + PI_p
+    \label{eqn:hybrid_pi}
+\end{equation}
+
+A higher \(PI_h\) indicates greater overall deviations in the post-contingency electrical operating conditions. The resulting index is used to characterize the electrical impact of each transmission line outage and serves as the basis for the electrical line-weight formulation in Section~\ref{sec:electrical_weight}.
+
+\subsection{Topological Contingency Analysis}
+\noindent\hspace*{1.5em}Topological criticality is assessed by initially representing the power transmission network as an undirected and unweighted graph \(G=(V,E)\), where \(V\) represents the set of vertices corresponding to network buses or substations, and \(E\) represents the set of edges corresponding to the transmission lines connecting them. Based on this graph representation, the structural importance of each bus is evaluated using three centrality measures, namely betweenness centrality, closeness centrality, and current flow betweenness centrality. These measures are subsequently used to evaluate the structural effects of individual line outages.
+
+\subsubsection{Betweenness Centrality}
+\noindent\hspace*{1.5em}Betweenness centrality measures the extent to which a bus lies along the shortest paths connecting pairs of other buses in the network. A bus with a higher betweenness centrality serves more frequently as an intermediate node along the shortest paths between other bus pairs.
+
+\begin{equation}
+    C_B(j) =
+    \sum_{s=1}^{n}
+    \sum_{t=1}^{n}
+    \frac{\sigma_{st}(j)}{\sigma_{st}},
+    \quad s \neq t \neq j \in V(G)
+    \label{eqn:betweenness_centrality}
+\end{equation}
+
+where \(\sigma_{st}\) is the number of shortest paths from bus \(s\) to bus \(t\), and \(\sigma_{st}(j)\) is the number of shortest paths from \(s\) to \(t\) that pass through bus \(j\).
+
+\subsubsection{Closeness Centrality}
+\noindent\hspace*{1.5em}Closeness centrality measures how close a bus is to all other buses in the network based on the shortest-path distances between them. A bus with a higher closeness centrality has a lower total distance to the other buses, indicating that it is more centrally positioned within the network.
+
+\begin{equation}
+    C_C(j) =
+    \frac{1}{
+        \sum_{t \in V \setminus \{j\}} d_{jt}
+    }
+    \label{eqn:closeness_centrality}
+\end{equation}
+
+where \(d_{jt}\) is the distance from bus \(j\) to bus \(t\), defined as the length of the shortest path connecting them in terms of the number of edges.
+
+\subsubsection{Current Flow Betweenness Centrality}
+\noindent\hspace*{1.5em}Current flow betweenness centrality evaluates the importance of a bus by considering the distribution of electrical current across the network. Unlike conventional betweenness centrality, which considers only shortest paths, this measure accounts for current flowing through all available paths between pairs of buses. The network is modeled as an electrical circuit in which each edge is assigned a unit resistance. A unit current is injected at a source bus and withdrawn at a destination bus, and the resulting current passing through each bus is determined using Kirchhoff's current law.
+
+\begin{equation}
+    C_{CFB}(j) =
+    \frac{
+        2 \sum_{s<t} I_{st}(j)
+    }{
+        N(N-1)
+    }
+    \label{eqn:cf_betweenness_centrality}
+\end{equation}
+
+where \(I_{st}(j)\) is the total current passing through bus \(j\), considering all buses adjacent to it, \(s\) is the source bus, \(t\) is the destination bus, and \(N\) is the total number of buses in the network.
+
+\subsubsection{Centrality Changes and Global Impact}
+\noindent\hspace*{1.5em}The structural impact of a line outage is evaluated by recalculating the three centrality measures after removing each transmission line \(e\in E\). The resulting values are compared with their respective values in the original intact network to determine the relative change in the centrality of bus \(j\), expressed as:
+
+\begin{equation}
+    \Delta C_i(j,e) =
+    \left|
+        \frac{
+            C_i^e(j) - C_i(j)
+        }{
+            C_i(j)
+        }
+    \right|,
+    \quad i \in \{B,C,CFB\}
+    \label{eqn:delta_centrality}
+\end{equation}
+
+where \(C_i(j)\) and \(C_i^e(j)\) denote the centrality of bus \(j\) before and after the outage, respectively.
+
+To obtain a line-specific measure of structural impact, the centrality changes are aggregated across all buses:
+
+\begin{equation}
+    S_i(e) =
+    \sum_{j \in V}
+    \Delta C_i(j,e),
+    \quad i \in \{B,C,CFB\}
+    \label{eqn:global_impact}
+\end{equation}
+
+where \(S_i(e)\) represents the global system impact associated with the outage of line \(e\). Higher values indicate a greater structural impact on the network. This measure provides the basis for determining the topological criticality of individual transmission lines in the line-weight formulation described in Section~\ref{sec:topological_weight}.
+
+\noindent\hspace*{1.5em}Transmission line outages that result in network islanding are assigned maximum criticality because they disconnect the power system into two or more isolated components. To identify such cases, Tarjan's depth-first search (DFS) algorithm is used to detect bridges in the network graph. A bridge is an edge whose removal increases the number of connected components in the graph. The algorithm performs a DFS traversal while tracking the discovery order of vertices and their low-link values, which indicate whether a vertex can reach an earlier visited vertex through an alternative path. If a transmission line is identified as a bridge, its outage results in network islanding and is therefore assigned maximum criticality.
+
+\section{Line Weight Formulation\label{sec:line_weight}}
+\noindent\hspace*{1.5em}The electrical and topological criticality measures obtained from the preceding analyses are transformed into transmission line weights through separate normalization and aggregation procedures. Three weighting schemes are developed, namely electrical, topological, and composite line weighting. Each scheme produces a set of line-specific weights that are normalized to have a mean value of one across all transmission lines. This maintains a consistent weighting scale while allowing the RL framework to assign greater importance to more critical transmission lines.
+
+\subsection{Electrical Line Weights\label{sec:electrical_weight}}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Electrical Weights.png}
+    \caption{Electrical Line Weighting Method}
+    \label{fig:electrical_weighting}
+\end{figure}
+
+\noindent\hspace*{1.5em}Electrical line weights are derived from the hybrid performance index (\(PI_h\)) obtained through the electrical contingency analysis. For each transmission line \(\ell\), the hybrid performance index is averaged across all simulation scenarios and time steps to obtain its scenario-averaged value.
+
+\begin{equation}
+    \overline{PI}_h(\ell) =
+    \frac{1}{ST}
+    \sum_{s=1}^{S}
+    \sum_{t=1}^{T}
+    PI_{h,s,t}(\ell)
+    \label{eqn:electrical_aggregate}
+\end{equation}
+
+where \(S\) is the total number of simulation scenarios, \(T\) is the number of time steps per scenario, and \(PI_{h,s,t}(\ell)\) is the hybrid performance index associated with the outage of line \(\ell\) at time step \(t\) of scenario \(s\).
+
+\noindent\hspace*{1.5em}The resulting average values are then normalized across all transmission lines using min-max normalization. This scales the electrical criticality scores between zero and one, with higher values corresponding to greater electrical impact.
+
+\begin{equation}
+    \hat{w}_{\ell}^{\mathrm{elec}} =
+    \frac{
+        \overline{PI}_h(\ell) - \overline{PI}_{h,\min}
+    }{
+        \overline{PI}_{h,\max} - \overline{PI}_{h,\min}
+    }
+    \in [0, 1]
+    \label{eqn:electrical_minmax}
+\end{equation}
+
+where \(\overline{PI}_{h,\min}\) and \(\overline{PI}_{h,\max}\) are the minimum and maximum scenario-averaged hybrid performance index values across all transmission lines, respectively.
+
+\noindent\hspace*{1.5em}A baseline offset of one is subsequently added to each normalized score to ensure that every transmission line retains a positive weight, including those with the lowest electrical criticality.
+
+\begin{equation}
+    \tilde{w}_{\ell}^{\mathrm{elec}} =
+    1 + \hat{w}_{\ell}^{\mathrm{elec}}
+    \in [1, 2]
+    \label{eqn:electrical_offset}
+\end{equation}
+
+\noindent\hspace*{1.5em}Finally, mean-1 normalization is applied to obtain the electrical line weights.
+
+\begin{equation}
+    w_{\ell}^{\mathrm{elec}} =
+    \frac{
+        \tilde{w}_{\ell}^{\mathrm{elec}}
+    }{
+        \frac{1}{L}
+        \sum_{\ell=1}^{L}
+        \tilde{w}_{\ell}^{\mathrm{elec}}
+    }
+    \label{eqn:electrical_mean1}
+\end{equation}
+
+where \(L\) is the total number of transmission lines. This final normalization ensures that the average electrical line weight across the network is equal to one.
+
+\noindent\hspace*{1.5em}To isolate the individual contributions of post-contingency voltage deviations and line loading in the electrical weighting formulation, standalone component weight vectors: \(\mathbf{w}^{\text{PI}_v}\) and \(\mathbf{w}^{\text{PI}_p}\) are likewise constructed by applying the same min-max normalization, baseline offset, and mean-1 normalization steps directly to the scenario-averaged \(\overline{\mathrm{PI}}_v(\ell)\) and \(\overline{\mathrm{PI}}_p(\ell)\) values, respectively. These single-index vectors serve as electrical ablation baselines against the combined hybrid electrical weight vector \(\mathbf{w}^{\text{elec}}\) during initial single-penalty (\(\mu_{\text{line}} = 0.00\)) evaluation.
+
+\subsection{Topological Line Weights\label{sec:topological_weight}}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Topological Weights.png}
+    \caption{Topological Line Weighting Method}
+    \label{fig:topological_weighting}
+\end{figure}
+
+\noindent\hspace*{1.5em}Topological line weights are derived from the global system impact values \(S_i(\ell)\) obtained through the topological contingency analysis. Each of the three centrality-based global system impact measures is independently normalized across all transmission lines using min-max normalization.
+
+\begin{equation}
+    \hat{S}_i(\ell) =
+    \frac{
+        S_i(\ell) - S_{i,\min}
+    }{
+        S_{i,\max} - S_{i,\min}
+    }
+    \in [0, 1],
+    \quad i \in \{B,C,CFB\}
+    \label{eqn:topological_minmax}
+\end{equation}
+
+where \(S_{i,\min}\) and \(S_{i,\max}\) are the minimum and maximum global system impact values for centrality measure \(i\), respectively. Transmission lines whose outages result in network islanding are assigned a normalized global system impact value of one for each centrality measure, representing maximum criticality.
+
+\noindent\hspace*{1.5em}The three normalized global system impact values are then combined through equal-weight averaging to obtain a single topological criticality score for each transmission line.
+
+\begin{equation}
+    \hat{w}_{\ell}^{\mathrm{topo}} =
+    \frac{1}{3}
+    \left[
+        \sum_{i \in \{B,C,CFB\}}
+        \hat{S}_i(\ell)
+    \right]
+    \label{eqn:topological_aggregate}
+\end{equation}
+
+\noindent\hspace*{1.5em}A baseline offset of one is added to the resulting scores to obtain the preliminary topological line weights.
+
+\begin{equation}
+    \tilde{w}_{\ell}^{\mathrm{topo}} =
+    1 + \hat{w}_{\ell}^{\mathrm{topo}}
+    \in [1, 2]
+    \label{eqn:topological_offset}
+\end{equation}
+
+\noindent\hspace*{1.5em}The preliminary weights are then subjected to mean-1 normalization to obtain the topological line weights.
+
+\begin{equation}
+    w_{\ell}^{\mathrm{topo}} =
+    \frac{
+        \tilde{w}_{\ell}^{\mathrm{topo}}
+    }{
+        \frac{1}{L}
+        \sum_{\ell=1}^{L}
+        \tilde{w}_{\ell}^{\mathrm{topo}}
+    }
+    \label{eqn:topological_mean1}
+\end{equation}
+
+\noindent\hspace*{1.5em}This procedure combines the contributions of the three centrality measures while maintaining a positive weight for every transmission line and an average network weight of one.
+
+\subsection{Composite Line Weights\label{sec:composite_weight}}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Composite Weights.png}
+    \caption{Composite Line Weighting Method}
+    \label{fig:composite_weighting}
+\end{figure}
+
+\noindent\hspace*{1.5em}Composite line weights combine the normalized electrical and topological criticality scores to account for both the electrical operating conditions and structural characteristics of the transmission network. The normalized scores obtained from the two preceding weighting schemes are combined through a weighted linear combination.
+
+\begin{equation}
+    \hat{w}_{\ell}^{\mathrm{comp}} =
+    \alpha \, \hat{w}_{\ell}^{\mathrm{elec}} +
+    (1-\alpha) \, \hat{w}_{\ell}^{\mathrm{topo}}
+    \in [0, 1]
+    \label{eqn:composite_aggregate}
+\end{equation}
+
+where \(\alpha \in [0, 1]\) is the weighting coefficient that controls the relative contribution of electrical and topological criticality. A higher value of \(\alpha\) gives greater emphasis to electrical criticality, whereas a lower value gives greater emphasis to topological criticality.
+
+\noindent\hspace*{1.5em}A baseline offset of one is then added to the composite scores, producing preliminary weights within the range of one to two.
+
+\begin{equation}
+    \tilde{w}_{\ell}^{\mathrm{comp}} =
+    1 + \hat{w}_{\ell}^{\mathrm{comp}}
+    \in [1, 2]
+    \label{eqn:composite_offset}
+\end{equation}
+
+\noindent\hspace*{1.5em}The preliminary composite weights are finally subjected to mean-1 normalization to obtain the composite line weights.
+
+\begin{equation}
+    w_{\ell}^{\mathrm{comp}} =
+    \frac{
+        \tilde{w}_{\ell}^{\mathrm{comp}}
+    }{
+        \frac{1}{L}
+        \sum_{\ell=1}^{L}
+        \tilde{w}_{\ell}^{\mathrm{comp}}
+    }
+    \label{eqn:composite_mean1}
+\end{equation}
+
+\noindent\hspace*{1.5em}The resulting composite weights provide a combined representation of electrical and topological criticality, with their relative contributions controlled by \(\alpha\). As with the individual weighting schemes, mean-1 normalization ensures that the final weights have an average value of one across the transmission network.
+
+\section{RL Agent Development}
+\noindent\hspace*{1.5em}This section presents the development of the RL agents for cascading-failure mitigation, covering the MDP formulation, D3QN architecture, and action selection strategy. The formulation defines the state representation, hybrid action space, transition dynamics, and reward structure, while the subsequent discussions describe the learning architecture and the integration of sensitivity-based guidance into action selection. Three agents are developed using electrical, topological, and composite line weights to investigate the effects of different criticality-based weighting schemes on the learned control policies.
+
+\subsection{Markov Decision Process Formulation}
+\noindent\hspace*{1.5em}The cascading-failure mitigation problem is formulated as an MDP, which models the sequential interaction between the RL agent and the power system. At each simulation time step \(n\), the agent receives an observation of the current system condition, selects a remedial action, and observes the resulting system condition and reward. This interaction is represented by the MDP tuple:
+
+\begin{equation}
+    \mathcal{M} =
+    \left(
+        \mathcal{S},
+        \mathcal{A},
+        \mathcal{P},
+        \mathcal{R},
+        \gamma
+    \right)
+    \label{eqn:mdp_tuple}
+\end{equation}
+
+where \(\mathcal{S}\) is the state space, \(\mathcal{A}\) is the action space, \(\mathcal{P}\) is the state transition probability function, \(\mathcal{R}\) is the reward function, and \(\gamma\) is the discount factor.
+
+\noindent\hspace*{1.5em}The state space defines the information available to the agent, while the action space specifies the remedial decisions that it can perform. The transition probability function characterizes the resulting changes in the system state, and the reward function evaluates the effectiveness of the agent's decisions.
+
+\noindent\hspace*{1.5em}The objective is to learn a policy \(\pi\) that maximizes the expected cumulative discounted reward over the simulation horizon. This is expressed through the state-action value function:
+
+\begin{equation}
+    Q_\pi(S,a) =
+    \mathbb{E}
+    \left[
+        \sum_{n=1}^{T}
+        \gamma^{n}r[n]
+        \biggm|
+        S[1]=S,
+        a[1]=a,
+        a[n]_{n \geq 2} = \pi(S[n])
+    \right]
+    \label{eqn:mdp_value}
+\end{equation}
+
+where \(r[n]\) is the immediate reward received at time step \(n\), \(T\) is the simulation horizon, and \(\gamma\in[0,1]\) determines the relative importance of future rewards. The learned policy therefore considers not only the immediate effect of a remedial action but also its potential influence on subsequent system conditions.
+
+\subsubsection{System State Representation\label{sec:state_representation}}
+\noindent\hspace*{1.5em}The system state is constructed from the operating observations provided by Grid2Op. Each observation vector \(X[n]\) represents the electrical condition and operational status of the transmission network at time step \(n\). Its constituent features, including their sizes, data types, and corresponding mathematical notations, are summarized in Table~\ref{tab:state_features}.
+
+\begin{table}[!t]
+    \centering
+    \caption{Heterogeneous Input System State Features}
+    \label{tab:state_features}
+    \begin{tabular}{|C{0.40\textwidth}|c|c|C{0.20\textwidth}|}
+        \hline
+        \textbf{Feature}
+        & \textbf{Size}
+        & \textbf{Type}
+        & \textbf{Notation} \\\hline
+
+        \texttt{prod\_p}
+        & $G$
+        & float
+        & $\mathbf{G}[n]$ \\\hline
+
+        \texttt{load\_p}
+        & $D$
+        & float
+        & $\mathbf{D}[n]$ \\\hline
+
+        \texttt{p\_or, p\_ex}
+        & $L$
+        & float
+        & $F_{\ell}[n]$ \\\hline
+
+        \texttt{a\_or, a\_ex}
+        & $L$
+        & float
+        & $A_{\ell}[n]$ \\\hline
+
+        \texttt{rho}
+        & $L$
+        & float
+        & $\rho_{\ell}[n]$ \\\hline
+
+        \texttt{line\_status}
+        & $L$
+        & bool
+        & $\mathcal{L}[n]$ \\\hline
+
+        \texttt{timestep\_overflow}
+        & $L$
+        & int
+        & overload time \\\hline
+
+        \texttt{time\_before\_cooldown\_line}
+        & $L$
+        & int
+        & line downtime \\\hline
+
+        \texttt{time\_before\_cooldown\_sub}
+        & $N$
+        & int
+        & bus downtime \\\hline
+    \end{tabular}
+\end{table}
+
+\noindent\hspace*{1.5em}For the Grid2Op 36-bus system, the observation vector consists of four groups of features, namely 22 generator-related values, 37 load-related values, 472 line-related values, and 36 substation-related values. The line-related group contains 8 features for each of the 59 transmission lines. Thus, the total observation size is expressed as:
+
+\begin{equation}
+    \begin{aligned}
+        |X[n]|
+        &= G + D + 8L + N \\
+        &= 22 + 37 + 8(59) + 36 \\
+        &= 22 + 37 + 472 + 36 \\
+        &= 567
+    \end{aligned}
+    \label{eqn:observation_size}
+\end{equation}
+
+where \(G\), \(D\), \(L\), and \(N\) denote the numbers of generators, loads, lines, and substations, respectively.
+
+\noindent\hspace*{1.5em}To incorporate temporal information into the decision process, the MDP state \(S[n]\) is constructed from a moving window of \(\kappa\) consecutive observation vectors. At time step \(n\), the state therefore contains the current observation and the preceding \(\kappa-1\) observations, expressed as:
+
+\begin{equation}
+    S[n] =
+    \left[
+        X[n-(\kappa-1)],
+        \ldots, X[n-1], X[n]
+    \right]
+    \label{eqn:state_representation}
+\end{equation}
+
+\noindent\hspace*{1.5em}Since each observation vector contains 567 features, the resulting MDP state has \(567\kappa\) input features. This temporal representation allows the agent to account for recent changes in the electrical and operational conditions of the power system when selecting remedial actions.
+
+\subsubsection{Hybrid Remedial Action Space\label{sec:action_space}}
+\noindent\hspace*{1.5em}The action space combines discrete transmission line-switching decisions and generator redispatch actions. This hybrid formulation allows the agent to modify network topology and generation output within a unified decision-making framework. The overall action space is expressed as:
+
+\begin{equation}
+    \mathcal{A}
+    =
+    \mathcal{A}_{\mathrm{line}}
+    \cup
+    \mathcal{A}_{\mathrm{gen}}
+    \label{eqn:hybrid_action_space}
+\end{equation}
+
+where \(\mathcal{A}_{\mathrm{line}}\) represents the line-switching actions and \(\mathcal{A}_{\mathrm{gen}}\) represents the generator redispatch actions.
+
+\noindent\hspace*{1.5em}The line-switching action space provides two possible actions for each transmission line, namely removal and reconnection. A do-nothing action is also included to accommodate situations in which no intervention is necessary or line-switching operations are temporarily unavailable.
+
+\noindent\hspace*{1.5em}The availability of these actions is subject to line-switching downtime constraints. Following an agent-initiated line-switching decision, the line must remain unchanged for a prescribed period \(\tau_D\) before another switching decision can be applied to it. In contrast, a line that has failed naturally, such as due to an overload, can only be reconnected after a longer prescribed downtime period \(\tau_F\), where \(\tau_F \gg \tau_D\). Accordingly, a line can only be removed if it is currently connected and its applicable cooldown period has elapsed. Similarly, reconnection is permitted only when the line is disconnected and its applicable cooldown period has elapsed.
+
+\noindent\hspace*{1.5em}Generator redispatch actions modify the active power injections of dispatchable generators. Since generator adjustments are continuous in the physical system, they are discretized into predefined adjustment levels to make them compatible with the discrete action space of the DQN. A common adjustment increment \(\delta\) is determined from the smallest maximum ramp-rate limit among the dispatchable generators:
+
+\begin{equation}
+    \delta =
+    \min_{j\in\{1,\ldots,G\}}
+    \Delta G_j^{\max}
+    \label{eqn:redispatch_increment}
+\end{equation}
+
+where \(\Delta G_j^{\max}\) represents the maximum allowable generation adjustment of generator \(j\). The discretized adjustment of each generator is therefore restricted to:
+
+\begin{equation}
+    \Delta\tilde{G}_j[n]
+    \in \{-\delta,0,+\delta\}
+    \label{eqn:redispatch_discretization}
+\end{equation}
+
+\noindent\hspace*{1.5em}Furthermore, generator redispatch actions are constrained such that the sum of the individual generation adjustments is zero. This means that any increase in the output of a generator must be offset by an equal decrease in the output of one or more other generators, resulting in no net change in the combined output of the participating generators. Thus, each feasible redispatch action satisfies:
+
+\begin{equation}
+    \sum_{j=1}^G
+    \Delta\tilde{G}_j[n] = 0
+    \label{eqn:redispatch_balance}
+\end{equation}
+
+\noindent\hspace*{1.5em}This constraint applies only to the generator adjustments and does not imply that transmission losses are zero. The overall active power balance, which accounts for load demand and power losses, is evaluated separately through the AC power-flow calculation after the redispatch action has been applied. The generator action space is consequently composed of feasible combinations of discretized adjustments that satisfy both the individual ramp-rate limits and the zero-sum redispatch constraint.
+
+\subsubsection{Stochastic Transition Dynamics}
+\noindent\hspace*{1.5em}The transition dynamics describe how the power system evolves after the agent applies a remedial action. The resulting transition is partly deterministic, reflecting the effects of line switching and generator redispatch, and partly stochastic due to variations in future generation and load demand. Accordingly, the transition from the current state \(S[n]\) to the next state \(S[n+1]\) is governed by an unknown transition probability kernel \(\mathcal{P}\), expressed as:
+
+\begin{equation}
+    S[n+1] \sim
+    \mathcal{P}
+    \left(
+        S \mid S[n], a[n]
+    \right)
+    \label{eqn:transition_dynamics}
+\end{equation}
+
+where \(S[n]\) is the current MDP state, \(a[n]\) is the applied remedial action, and \(S[n+1]\) is the resulting next state. Since the transition model is not explicitly known to the agent, the RL agent learns the effects of its decisions through repeated interactions with the simulation environment.
+
+\subsubsection{Reward Dynamics and Line-Weight Integration}
+\noindent\hspace*{1.5em}The reward function evaluates the effectiveness of the selected remedial action based on the resulting operating condition of the transmission network. The original reward function uses the aggregate line risk margins as its primary performance measure, with additional terms accounting for line switching and generator redispatch costs.
+
+\noindent\hspace*{1.5em}The line risk margin of transmission line \(\ell\) is defined as the ratio of its current flow to its maximum allowable current:
+
+\begin{equation}
+    \rho_\ell[n] =
+    \frac{
+        A_\ell[n]
+    }{
+        A_\ell^{\max}
+    }
+    \label{eqn:risk_margin}
+\end{equation}
+
+A value of \(\rho_\ell[n]\) approaching one indicates that the line is nearing its current limit, while a value of \(\rho_\ell[n]\geq 1\) indicates an overload.
+
+\noindent\hspace*{1.5em}The original reward function is expressed as:
+
+\begin{equation}
+    r[n] =
+    \sum_{\ell=1}^{L}
+    \left(1-\rho_\ell^2[n]\right)
+    -
+    \mu_{\mathrm{line}}
+    \left(
+        \sum_{\ell=1}^{L}
+        c_\ell^{\mathrm{line}} \cdot W_\ell[n]
+    \right)
+    -
+    \mu_{\mathrm{gen}}
+    \left(
+        \sum_{j=1}^{G}
+        c_j^{\mathrm{gen}} \cdot \Delta\tilde{G}_j[n]
+    \right)
+    \label{eqn:original_reward}
+\end{equation}
+
+where \(c_\ell^{\mathrm{line}}\) is the switching cost of line \(\ell\) and \(c_j^{\mathrm{gen}}\) is the redispatch cost of generator \(j\). The variables \(\mu_{\mathrm{line}}\) and \(\mu_{\mathrm{gen}}\) control the contributions of the corresponding operational costs. The first term rewards operating conditions with lower line loading, while the remaining terms account for the costs associated with remedial interventions.
+
+\noindent\hspace*{1.5em}In the proposed framework, the original line-margin term is modified by incorporating the criticality-based line weights developed in Section~\ref{sec:line_weight}. This assigns different levels of importance to individual lines according to their respective criticality. Three separate agents are developed using the electrical, topological, and composite weighting schemes, with their corresponding weighted line-margin rewards defined as:
+
+\begin{equation}
+    r_{\mathrm{elec}}[n] =
+    \sum_{\ell=1}^{L}
+    w_\ell^{\mathrm{elec}}
+    \left(
+        1-\rho_\ell^2[n]
+    \right)
+    \label{eqn:electrical_reward}
+\end{equation}
+
+\begin{equation}
+    r_{\mathrm{topo}}[n] =
+    \sum_{\ell=1}^{L}
+    w_\ell^{\mathrm{topo}}
+    \left(
+        1-\rho_\ell^2[n]
+    \right)
+    \label{eqn:topological_reward}
+\end{equation}
+
+\begin{equation}
+    r_{\mathrm{comp}}[n] =
+    \sum_{\ell=1}^{L}
+    w_\ell^{\mathrm{comp}}
+    \left(
+        1-\rho_\ell^2[n]
+    \right)
+    \label{eqn:composite_reward}
+\end{equation}
+
+where \(w_\ell^{\mathrm{elec}}\), \(w_\ell^{\mathrm{topo}}\), and \(w_\ell^{\mathrm{comp}}\) denote the electrical, topological, and composite weights assigned to transmission line \(\ell\), respectively, while \(\rho_\ell[n]\) is its line risk margin at time step \(n\). The weighting schemes allow each agent to account for line criticality differently, enabling the evaluation of their effects on the learned remedial control policies.
+
+\noindent\hspace*{1.5em}The remaining reward components remain unmodified and continue to account for the operational costs associated with line switching and generator redispatch.
+
+\subsection{Double Dueling Deep Q-Network Architecture\label{sec:dqn_architecture}}
+\noindent\hspace*{1.5em}The proposed agents employ a Double Dueling Deep Q-Network (D3QN) architecture to estimate the expected cumulative reward associated with each available remedial action. The architecture combines Double DQN and Dueling DQN mechanisms to improve action-value estimation and decision-making.
+
+\noindent\hspace*{1.5em}The Dueling DQN architecture separates the estimation of the state-value function and the action-advantage function into two distinct network streams. The state-value function \(V_\theta(S[n])\) estimates the overall value of the current system state, while the advantage function \(A_\theta(S[n],a)\) estimates the relative benefit of selecting a particular action in that state. The resulting Q-value is calculated as:
+
+\begin{equation}
+    Q_\theta(S[n],a) =
+    V_\theta(S[n])
+    +
+    A_\theta(S[n],a)
+    -
+    \frac{1}{|\mathcal{A}|}
+    \sum_{a'\in\mathcal{A}}
+    A_\theta(S[n],a')
+    \label{eqn:dueling_dqn}
+\end{equation}
+
+where \(\theta\) denotes the trainable network parameters and \(|\mathcal{A}|\) is the total number of actions in the action space. The subtraction of the mean advantage ensures an identifiable combination of the state-value and action-advantage estimates.
+
+\noindent\hspace*{1.5em}The Double DQN mechanism uses two separate networks, namely the online network and the target network, to reduce the overestimation of action values. The online network selects the action with the highest predicted Q-value for the next state, while the target network evaluates the selected action. The resulting Double DQN target is then:
+
+\begin{equation}
+    t[n] =
+    r[n]
+    +
+    \gamma
+    \left(
+        1-d[n+1]
+    \right)
+    \cdot
+    Q_{\theta^-}
+    \left(
+        S[n+1],
+        \arg\max_{a'\in\mathcal{A}}
+        Q_\theta(S[n+1],a')
+    \right)
+    \label{eqn:double_dqn}
+\end{equation}
+
+where \(\theta\) and \(\theta^-\) denote the parameters of the online and target networks, respectively, and \(d[n+1]\) is a terminal-state indicator that equals one when the next state terminates the episode and zero otherwise. This separation prevents the same network from both selecting and evaluating the next action, reducing the overestimation bias associated with conventional DQN.
+
+\noindent\hspace*{1.5em}The D3QN employs a fully connected neural network with shared feature-extraction layers followed by separate value and advantage streams. The input layer receives the system state representation, while the output layer produces a Q-value for each action in the action space. The two streams are combined to obtain the final action-value estimates according to Equation~\ref{eqn:dueling_dqn}.
+
+\noindent\hspace*{1.5em}To improve training efficiency, the agent employs prioritized experience replay (PER), in which previously observed transitions are stored and sampled according to their temporal-difference errors. Each transition consists of the current state \(S[i]\), selected action \(a[i]\), received reward \(r[i]\), resulting next state \(S[i+1]\), and terminal-state indicator \(d[i+1]\).
+
+\noindent\hspace*{1.5em}The sampled mini-batch of \(B\) transitions is used to calculate the corresponding Double DQN targets and weighted temporal-difference errors, which are minimized through stochastic gradient-based optimization of the online network parameters. The resulting parameter update is defined as:
+
+\begin{equation}
+    \theta_{n+1} =
+    \theta_n - \alpha_n \nabla_n
+    \left[
+        \frac{1}{B} \sum_{i=1}^{B} w_i
+        \left(
+            t[i] - Q_{\theta}(S[i], a[i])
+        \right)^2
+    \right]
+    \label{eqn:online_update}
+\end{equation}
+
+where \(w_i\) is the importance-sampling weight of the \(i\)-th sampled transition, \(t[i]\) is its corresponding Double DQN target, \(\alpha_n\) is the learning rate, and \(n\) denotes the training iteration.
+
+The target network parameters are updated through soft parameter updates at every training iteration, allowing them to gradually track those of the online network. This is defined as:
+
+\begin{equation}
+    \theta^-_{n+1} =
+    \tau \, \theta_{n+1}
+    +
+    (1-\tau) \, \theta^-_n
+    \label{eqn:target_update}
+\end{equation}
+
+where \(\tau\) is the soft update coefficient. This gradual adjustment helps stabilize the learning process by preventing abrupt changes in the target Q-value estimates.
+
+\noindent\hspace*{1.5em}Through the combination of Double DQN, Dueling DQN, and prioritized experience replay, the proposed D3QN architecture learns action-selection policies for the coordinated application of transmission line switching and generator redispatch.
+
+\subsection{Action Selection Strategy}
+\noindent\hspace*{1.5em}To guide the agent's action selection, the framework incorporates two complementary decision policies, namely physics-guided exploration and Q-guided exploitation. These policies are governed by an \(\epsilon\)-greedy strategy when the power system is in a critical state. With probability \(\epsilon_n\), the agent explores potentially effective remedial actions using power-flow sensitivity factors to estimate their effects on transmission line flows. With probability \(1-\epsilon_n\), the agent exploits its learned action-value estimates to identify promising actions based on the current system state.
+
+\subsubsection{Power-Flow Sensitivity Factors}
+\noindent\hspace*{1.5em}Unguided exploration can lead to the selection of remedial actions that adversely affect the power system, particularly line removals that redistribute power flows and potentially introduce additional overloads, reduce system risk margins, and accelerate cascading failures. Repeatedly selecting actions without considering their effects on power flows may also limit the exploration of diverse system states. Power-flow sensitivity factors address this limitation by approximating changes in transmission line flows through the linearization of the power-flow equations around the current operating point. This allows the effects of candidate remedial actions and their corresponding reward estimates to be evaluated without executing each candidate in the simulation environment. Two sensitivity factors are considered according to the type of remedial action, namely the power transfer distribution factor (PTDF) for generator redispatch and the line outage distribution factor (LODF) for line removal.
+
+\noindent\hspace*{1.5em}The PTDF matrix describes the sensitivity of transmission line flows to changes in active power injections at network buses. For a generator redispatch action, the approximate post-action flow of line \(\ell\) is expressed as:
+
+\begin{equation}
+    F_\ell[n+1]
+    \approx
+    F_\ell[n]
+    +
+    \sum_{j=1}^{G}
+    \mathrm{PTDF}_{\ell,j}[n]
+    \cdot
+    \Delta \tilde{G}_j[n]
+    \label{eqn:ptdf_flow}
+\end{equation}
+
+where \(F_\ell[n]\) is the pre-action power flow of line \(\ell\), \(\mathrm{PTDF}_{\ell,j}[n]\) is the sensitivity of line \(\ell\) to an injection change at generator bus \(j\), and \(\Delta\tilde{G}_j[n]\) is the redispatch adjustment of generator \(j\).
+
+\noindent\hspace*{1.5em}For line removal, the LODF matrix is derived from the PTDF matrix and estimates the redistribution of power flows resulting from the outage of a particular branch. The approximate post-outage flow of line \(\ell\) following the removal of line \(k\) is given by:
+
+\begin{equation}
+    F_\ell[n+1]
+    \approx
+    F_\ell[n]
+    +
+    \mathrm{LODF}_{\ell,k}[n]
+    \cdot
+    F_k[n]
+    \label{eqn:lodf_flow}
+\end{equation}
+
+where \(\mathrm{LODF}_{\ell,k}[n]\) represents the sensitivity of the flow in line \(\ell\) to the removal of line \(k\), and \(F_k[n]\) is the pre-outage flow of the removed line.
+
+\noindent\hspace*{1.5em}Because transmission line removals, reconnections, and natural overload trips alter the set of operational branches \(\mathcal{L}[n]\) over the course of an episode, the \(\mathrm{PTDF}[n]\) and \(\mathrm{LODF}[n]\) matrices are not static. Instead, whenever physics-guided exploration is invoked during a critical state (\(\rho_{\max}[n] \ge \eta\)), the internal network model is updated to reflect the current in-service components, \(\mathrm{PTDF}[n]\) is recomputed from the updated bus-branch susceptance matrix, and \(\mathrm{LODF}[n]\) is subsequently reconstructed from \(\mathrm{PTDF}[n]\). Unlike the offline criticality weight vectors which remain fixed to the base network topology, these sensitivity matrices dynamically track topological changes as the episode evolves. In this implementation, \(\mathrm{PTDF}[n]\) serves specifically as an intermediate matrix to compute \(\mathrm{LODF}[n]\) for line-removal screening, while final reward evaluation among shortlisted candidates is carried out through Grid2Op's one-step look-ahead simulation. Furthermore, although LODF recomputation has a time complexity of \(\mathcal{O}(N^3)\), its computational overhead remains manageable because it is triggered only during infrequent critical-state exploration steps.
+
+\subsubsection{Physics-Guided Exploration}
+\noindent\hspace*{1.5em}During critical-state action exploration, the agent first updates its internal grid model to the current active topology \(\mathcal{L}[n]\) and recomputes \(\mathrm{PTDF}[n]\) and \(\mathrm{LODF}[n]\) in order to construct a state-dependent effective action set. The agent identifies the maximally loaded branch based on its current risk margin \(\rho_{\max}[n]\). Using the updated \(\mathrm{LODF}[n]\) matrix in Equation~\ref{eqn:lodf_flow}, it screens all currently connected branches to identify candidate line removals that reduce the flow magnitude of the maximally loaded line to or below its rated flow limit. Each retained removal candidate is then evaluated against all remaining operational branches, and any candidate whose removal would introduce a new overload elsewhere in the network is discarded. In parallel, currently disconnected lines whose cooldown periods have elapsed are identified as operationally eligible reconnection actions.
+
+\noindent\hspace*{1.5em}The final exploration candidate set is then assembled from the screened line-switching actions and the discretized generator-redispatch action space. When one or more feasible line-removal candidates pass LODF screening, they are combined with all available generator-redispatch actions and any eligible line-reconnection actions. If no line-removal candidate passes screening, the candidate set defaults to eligible line-reconnection actions when available, or to a randomly selected generator-redispatch action when neither removals nor reconnections are feasible.
+
+\noindent\hspace*{1.5em}For any non-trivial candidate set, each shortlisted action is checked against line cooldown legality constraints and evaluated via Grid2Op's one-step look-ahead simulation using the environment's reward function, with the action yielding the highest simulated reward selected for execution. This procedure guides exploration toward safe, high-reward remedial interventions while filtering out detrimental line removals that trigger secondary overloads.
+
+\subsubsection{Q-Guided Exploitation}
+\noindent\hspace*{1.5em}During action exploitation, the agent uses the Q-values predicted by the online DQN to identify promising remedial actions based on the current MDP state \(S[n]\). At the beginning of training, the network parameters are randomly initialized, producing initial Q-value estimates that are progressively refined through updates using sampled experiences from the prioritized replay buffer. The stacked state observation is passed through the fully connected layers and dueling streams of the online network in a forward pass to obtain a Q-value for each discrete action in the hybrid action space. These Q-values are then masked to an operationally legal subset comprising the do-nothing action, all discretized generator-redispatch actions, and eligible line-removal actions corresponding to connected lines whose cooldown periods have elapsed.
+
+\noindent\hspace*{1.5em}From this legal subset, the agent selects the five actions with the highest predicted Q-values and appends all operationally eligible line-reconnection actions. Rather than executing the highest-Q action directly or relying on linear sensitivity approximations, the agent evaluates each shortlisted candidate through Grid2Op's one-step look-ahead simulation, verifying cooldown legality and computing the resulting immediate reward under the environment's reward function. The candidate achieving the highest simulated reward is selected for execution.
+
+\noindent\hspace*{1.5em}This procedure combines the learned long-horizon action preferences of the online DQN with one-step look-ahead power-flow simulation. The Q-values narrow the search space to actions favored by the learned policy, while look-ahead simulation guards against immediate post-action violations and evaluates the criticality-weighted reward directly.
+
+\section{RL Agent Training and Inference}
+\noindent\hspace*{1.5em}The Grid2Op 36-bus test system provides 576 simulation scenarios, each representing a distinct sequence of generation and load demand profiles over approximately 28 days. Together, these scenarios capture variations in system operating conditions throughout the year. These monthly profiles exhibit distinct demand characteristics, with December generally showing higher aggregate demand that brings transmission lines closer to their maximum flow limits, while May experiences comparatively lower demand. The 576 scenarios are randomly partitioned into 450 training scenarios and 32 testing scenarios, with the testing set selected to include at least two scenarios from each month to ensure adequate representation of the different monthly demand profiles. The training scenarios are used for offline agent training, while the held-out testing scenarios are reserved for evaluating the performance of the trained agents.
+
+\subsection{Training Configuration and Hyperparameters}
+\noindent\hspace*{1.5em}The training configuration and hyperparameters used in this study were primarily adopted from the physics-guided RL framework proposed by Dwivedi et al.~\cite{ref1}.
+
+\subsubsection{System State Configuration\label{sec:state_config}}
+\noindent\hspace*{1.5em}The system state representation follows the moving-window formulation introduced in Section~\ref{sec:state_representation}. To provide the agent with 30 minutes of recent system operating data, the window size is set to \(\kappa=6\), corresponding to five previous observations and one current observation at a five-minute time resolution. Since each observation contains 567 features, the resulting DQN input dimensionality is calculated as:
+
+\begin{equation}
+    |S[n]| =
+    567\kappa =
+    567(6) =
+    3402
+    \label{eqn:system_state_size}
+\end{equation}
+
+\noindent\hspace*{1.5em}Consequently, each input to the DQN consists of 3,402 features representing the recent operating history and current condition of the power system.
+
+\subsubsection{Action Space Configuration\label{sec:action_config}}
+\noindent\hspace*{1.5em}The hybrid action space consists of line switching and generator redispatch actions, as described in Section~\ref{sec:action_space}. For the 59 transmission lines, the line-switching action space contains two possible actions per line, corresponding to removal and reconnection, in addition to a do-nothing action. Thus, the number of line-switching actions is:
+
+\begin{equation}
+    |\mathcal{A}_{\mathrm{line}}| =
+    2L+1 =
+    2(59)+1 =
+    119.
+    \label{eqn:line_action_size}
+\end{equation}
+
+\noindent\hspace*{1.5em}For generator redispatch, the Grid2Op 36-bus test system has 22 generators, of which 10 are dispatchable. From these dispatchable generators, 5 generators with the largest maximum ramp rates are selected for inclusion in the redispatch action space. Their characteristics are presented in Table~\ref{tab:generator_features}.
+
+\begin{table}[!t]
+    \centering
+    \caption{Features of the Selected Dispatchable Generators}
+    \label{tab:generator_features}
+    \begin{tabular}{|C{0.11\textwidth}|C{0.27\textwidth}|C{0.30\textwidth}|C{0.19\textwidth}|}
+        \hline
+        \textbf{Generator}
+        & \textbf{\boldmath Ramp Rate $\Delta G_j^{\max}$ (MW)}
+        & \textbf{\boldmath Max Generation $G_j^{\max}$ (MW)}
+        & \textbf{\boldmath Cost $c_j^{\mathrm{gen}}$ (\$/MW)} \\\hline
+
+        $G_1$
+        & 10.4
+        & 250
+        & 36 \\\hline
+
+        $G_2$
+        & 9.9
+        & 350
+        & 40 \\\hline
+
+        $G_3$
+        & 8.5
+        & 300
+        & 48 \\\hline
+
+        $G_4$
+        & 4.3
+        & 150
+        & 46 \\\hline
+
+        $G_5$
+        & 2.8
+        & 100
+        & 44 \\\hline
+    \end{tabular}
+\end{table}
+
+\noindent\hspace*{1.5em}Based on the ramp-rate limits of the selected generators, a discretization constant of \(\delta=2\ \mathrm{MW}\) is adopted. This value satisfies the constraint:
+
+\begin{equation}
+    \delta
+    \leq
+    \min_{j\in\{1,\ldots,5\}}
+    \Delta G_j^{\max}
+    =
+    2.8\ \mathrm{MW}
+    \label{eqn:selected_discretization}
+\end{equation}
+
+which ensures that the selected adjustment increment does not exceed the maximum ramp-rate limit of any selected generator. To maintain a compact discrete action space and limit the number of possible redispatch combinations, each selected generator is restricted to three adjustment levels, namely $-2$, $0$, and $+2\ \mathrm{MW}$, regardless of its individual ramp-rate capability. Although generators with higher ramp-rate limits could accommodate larger adjustments, these additional levels are excluded to reduce the complexity of action enumeration and learning. Only combinations satisfying the zero-sum redispatch constraint are then considered feasible:
+
+\begin{equation}
+    \sum_{j=1}^{5}
+    \Delta\tilde{G}_j[n]
+    = 0
+    \label{eqn:selected_balance}
+\end{equation}
+
+\noindent\hspace*{1.5em}Dynamic programming is used to enumerate the combinations that satisfy both the individual ramp-rate limits and the zero-sum redispatch constraint. Excluding the all-zero combination, which is already represented by the do-nothing action, this process yields 50 feasible generator-redispatch actions. Combined with the 119 line-switching actions, the complete hybrid action space consists of 169 discrete actions.
+
+\subsubsection{Operational Thresholds and Constraints}
+\noindent\hspace*{1.5em}The remedial control mechanism is governed by predefined operating thresholds and line-switching constraints that determine the operating state of the system, the corresponding agent behavior, and the conditions under which switching actions are permitted.
+
+\noindent\hspace*{1.5em}The critical-state threshold is set to \(\eta=0.95\), such that the system is classified as critical when the maximum line risk margin reaches or exceeds this value. At this threshold, the agent activates its remedial control policy to select appropriate line-switching or generator-redispatch actions. This threshold-based intervention responds to an already stressed operating condition (\(\rho_{\max}=0.95\)) before a line exceeds its limit (\(\rho_{\max}=1.00\)), with the objective of preventing further overloads and cascading failures. Conversely, the normal-state threshold is set to \(\nu=0\), indicating that the system returns to its normal operating state when the maximum line risk margin reaches zero. At this point, the remedial control policy is deactivated, and the agent resumes its normal-state action selection, which involves reconnecting an eligible disconnected line or selecting the do-nothing action.
+
+\noindent\hspace*{1.5em}Line-switching operations are subject to two cooldown constraints. The agent-initiated switching cooldown is set to \(\tau_D=3\) time steps, while the cooldown following a natural line failure is set to \(\tau_F=12\) time steps. Given the 5-minute time resolution, these correspond to mandatory downtime periods of 15 and 60 minutes, respectively. These constraints prevent repeated switching operations on the same line before the corresponding cooldown period has elapsed.
+
+\subsubsection{D3QN Architecture Specifications}
+\noindent\hspace*{1.5em}The agent employs a Double Dueling Deep Q-Network (D3QN) architecture consisting of an online network and a target network, as discussed in Section~\ref{sec:dqn_architecture}. Each network receives a flattened system state containing 3,402 input features and processes it through three shared fully connected hidden layers containing 567, 169, and 169 neurons, respectively. These layers progressively transform the input into a compact feature representation before passing it to the separate value and advantage streams.
+
+\noindent\hspace*{1.5em}Each stream contains an additional fully connected hidden layer with 169 neurons. The value stream produces a single scalar representing the estimated value of the current state, whereas the advantage stream produces 169 outputs corresponding to the available remedial actions. The hidden layers use \(\tanh\) nonlinearities to introduce nonlinearity into the network and enable it to learn complex relationships between system states and action values. The use of progressively smaller hidden layers also reduces the dimensionality of the extracted features before they are processed by the two output streams.
+
+\noindent\hspace*{1.5em}The input and output dimensions of the D3QN architecture depend on the dimensions of the MDP state and action spaces, respectively. The input dimension is determined by the observation size and sliding-window length, whereas the output dimension corresponds to the number of discrete actions in the hybrid action space. For a fully connected layer with \(n\) input neurons and \(m\) output neurons, the number of learnable parameters, including weights and biases, is given by \((n+1)m\). Accordingly, the number of learnable parameters in each network can be expressed as:
+
+\begin{equation}
+    \begin{aligned}
+        P_{\mathrm{D3QN}}
+        &= (I+1)h_1 \\
+        &\phantom{=}+ (h_1+1)h_2 \\
+        &\phantom{=}+ (h_2+1)h_3 \\
+        &\phantom{=}+ (h_3+1)h_v + (h_v+1) \\
+        &\phantom{=}+ (h_3+1)h_a + (h_a+1)A
+    \end{aligned}
+    \label{eqn:d3qn_parameters}
+\end{equation}
+
+where \(I\) and \(A\) denote the input dimension and number of discrete actions, respectively, as determined by the system state configuration in Section~\ref{sec:state_config} and the action space configuration in Section~\ref{sec:action_config}. The variables \(h_1\), \(h_2\), and \(h_3\) represent the widths of the shared hidden layers, while \(h_v\) and \(h_a\) denote the widths of the hidden layers in the value and advantage streams, respectively. Based on the specified architecture and the Grid2Op 36-bus test system, each network contains 2,140,583 learnable parameters, including weights and biases.
+
+\subsubsection{Training Hyperparameters}
+\noindent\hspace*{1.5em}The principal training hyperparameters are summarized in Table~\ref{tab:training_hyperparameters}. The online network is optimized using the Adam optimizer with an inverse-time learning rate decay schedule. The exploration probability follows an adaptive logarithmic decay schedule, gradually reducing the likelihood of random action selection while maintaining the specified exploration bounds.
+
+\noindent\hspace*{1.5em}Prioritized experience replay is employed to favor the sampling of transitions with higher temporal-difference errors. Importance-sampling weights are applied during network optimization to account for the resulting sampling bias. The online network parameters are updated according to the specified training frequency, while the target network tracks the online network through soft parameter updates. Hard target network updates are disabled.
+
+\begin{table}[!t]
+    \centering
+    \caption{Hyperparameters Used for Offline Agent Training}
+    \label{tab:training_hyperparameters}
+    \begin{tabular}{|C{0.50\textwidth}|C{0.20\textwidth}|}
+        \hline
+        \textbf{Parameter} & \textbf{Value} \\\hline
+
+        Initial learning rate
+        & \(5\times10^{-4}\) \\\hline
+
+        Learning rate decay steps
+        & 1,024 \\\hline
+
+        Learning rate decay rate
+        & 1.00 \\\hline
+
+        Discount factor \(\gamma\)
+        & 0.99 \\\hline
+
+        Mini-batch size
+        & 64 \\\hline
+
+        Initial exploration probability
+        & 0.9999 \\\hline
+
+        Final exploration probability
+        & 0.05 \\\hline
+
+        Exploration decay parameter
+        & 26,880 steps \\\hline
+
+        Replay buffer capacity
+        & 96,256 transitions \\\hline
+
+        PER priority exponent \(\alpha_{\mathrm{PER}}\)
+        & 0.80 \\\hline
+
+        PER importance-sampling exponent \(\beta_{\mathrm{PER}}\)
+        & 0.50 \\\hline
+
+        Training update frequency
+        & 1 step \\\hline
+
+        Target network soft-update coefficient
+        & 0.0010 \\\hline
+    \end{tabular}
+\end{table}
+
+\subsection{Offline Agent Training Procedure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Offline Training.png}
+    \caption{IPO Diagram of Offline Agent Training}
+    \label{fig:offline_training}
+\end{figure}
+
+\noindent\hspace*{1.5em}The offline training procedure follows the IPO diagram shown in Figure~\ref{fig:offline_training}. The agent is trained through repeated interactions with the Grid2Op simulation environment, where its parameters are updated based on the transitions and rewards obtained during training. The previously established state representation, remedial action mechanisms, reward formulation, and training configuration are used throughout this process.
+
+\noindent\hspace*{1.5em}Training is allocated a budget of 100,000 critical-state training steps. Model checkpoints are saved every 100 training steps to preserve the intermediate network parameters. Upon completion, the resulting trained models and training statistics are saved, and the best-performing model is selected for subsequent online inference.
+
+\subsection{Online Agent Inference Procedure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/diagrams-Online Inference.png}
+    \caption{IPO Diagram of Online Agent Inference}
+    \label{fig:online_inference}
+\end{figure}
+
+\noindent\hspace*{1.5em}The online inference procedure uses the best-performing model selected from offline training. Unlike the training phase, the model parameters remain fixed throughout inference, and no further network optimization is performed. The procedure follows the IPO diagram shown in Figure~\ref{fig:online_inference}, which describes how the agent determines and executes a remedial action for a single simulation time step.
+
+\noindent\hspace*{1.5em}During each time step, the simulation environment provides the system information required to classify the operating condition and construct the agent's input state. Depending on whether the system is in a critical or normal operating condition, the corresponding candidate actions are generated, filtered, and evaluated to determine the remedial action to execute. The selected action is then applied to the environment, which advances the simulation and provides the resulting system state and action reward.
+
+\noindent\hspace*{1.5em}This single-step inference procedure is repeated throughout the 32 testing scenarios, each containing up to 8,062 simulation time steps. Accordingly, the complete evaluation covers up to 257,984 simulation time steps, with the resulting remedial actions, rewards, and inference statistics recorded for subsequent performance assessment.
+
+\section{Performance Evaluation}
+\noindent\hspace*{1.5em}This section establishes the criteria for assessing the effectiveness of the developed RL agents in mitigating cascading failures and selecting remedial control actions.
+
+\subsection{Evaluation Metrics\label{sec:evaluation_metrics}}
+\noindent\hspace*{1.5em}The evaluation metrics are computed from the data recorded during online inference across the testing scenarios. These records include the observations received by the RL agent, the remedial actions it selected, and the corresponding rewards obtained from the environment. The following metrics are used to assess the performance of each trained agent.
+
+\subsubsection{Average Survival Time}
+\noindent\hspace*{1.5em}Survival time refers to the number of simulation time steps completed before an episode failure. An episode failure is defined as the occurrence of any of the following conditions during the simulation: (1) the system fails to meet the load demand without load shedding; (2) the network becomes disconnected, resulting in the formation of electrical islands; or (3) the AC power-flow calculation fails to converge, indicating that no feasible solution to the power-system equations can be obtained. These conditions represent unacceptable operating states in which the system can no longer maintain its required operating conditions.
+
+\noindent\hspace*{1.5em}If an episode reaches the end of the simulation without satisfying any of the failure conditions, its survival time is set to the maximum episode length of 8,062 time steps. The average survival time across all testing scenarios is calculated as:
+
+\begin{equation}
+    \mathrm{ST}_{\mathrm{avg}} \; [\mathrm{time\ steps}] =
+    \frac{1}{M}
+    \sum_{s=1}^{M}
+    \mathrm{ST}_s
+    \label{eqn:survival_time}
+\end{equation}
+
+where \(M\) is the number of testing scenarios and \(\mathrm{ST}_s\) is the survival time recorded for scenario \(s\). A higher average survival time indicates that the agent is more effective in mitigating cascading failures.
+
+\subsubsection{Average Action Diversity}
+\noindent\hspace*{1.5em}Action diversity measures the variety of remedial actions utilized by the agent throughout the testing scenarios. It is determined by counting the number of unique actions selected during critical system states in each scenario, relative to the total number of available actions. It is calculated as:
+
+\begin{equation}
+    \mathrm{AD}_{\mathrm{avg}} \; [\%] =
+    \frac{100}{M|\mathcal{A}|}
+    \sum_{s=1}^{M}
+    \left|
+        \mathcal{A}_{s}^{\mathrm{used}}
+    \right|
+    \label{eqn:action_diversity}
+\end{equation}
+
+where \(\mathcal{A}\) is the complete action space, consisting of 169 discrete actions, and \(\mathcal{A}_{s}^{\mathrm{used}}\) is the set of distinct actions selected by the agent in scenario \(s\). A higher average action diversity indicates that the agent utilizes a broader range of available remedial actions rather than repeatedly relying on a limited subset.
+
+\subsubsection{Action Type Distribution}
+\noindent\hspace*{1.5em}Action type distribution measures the proportion of remedial decisions allocated to each action category during critical system states. The four categories considered are do-nothing, line reconnection, line removal, and generator redispatch. The percentage assigned to each action category across all testing scenarios is calculated as:
+
+\begin{equation}
+    \mathrm{TD}_c \; [\%] =
+    \frac{100}{M}
+    \sum_{s=1}^{M}
+    \frac{N_{s,c}}
+    {N_s^{\mathrm{crit}}}
+    \label{eqn:type_distribution}
+\end{equation}
+
+where \(N_{s,c}\) is the number of times action category \(c\) is selected in scenario \(s\), and \(N_s^{\mathrm{crit}}\) is the total number of agent decisions made during that scenario.
+
+\noindent\hspace*{1.5em}The resulting distribution indicates how the agent allocates its remedial decisions among the available action categories. The relative proportions of these actions provide insight into the agent's control strategy, particularly its reliance on network topology modifications and generator redispatch. The four action category percentages sum to 100\%.
+
+\subsection{Comparative Analysis}
+\noindent\hspace*{1.5em}The analysis compares the performance of the three criticality-weighted agents, namely the electrical, topological, and composite weighting schemes, against the uniform-weight baseline agent. In addition to assessing their improvements relative to the baseline, the three criticality-weighting schemes are compared directly to determine how their respective approaches to line criticality influence agent performance and remedial action selection.
+
+\noindent\hspace*{1.5em}The comparisons are conducted using the evaluation metrics defined in the Section~\ref{sec:evaluation_metrics}. Average survival time is used to assess the agents' effectiveness in mitigating cascading failures, while average action diversity and action type distribution provide further insight into the variety and allocation of their remedial control decisions. These metrics are evaluated across different line-switching cost settings to examine how changes in the relative cost of line switching influence the behavior and performance of each agent.
+
+\noindent\hspace*{1.5em}Four line-switching cost coefficients are considered, with \(\mu_{\mathrm{line}}\) set to \(0.00\), \(0.50\), \(1.00\), and \(1.50\). The generator redispatch cost coefficient is fixed at \(\mu_{\mathrm{gen}}=0.00\) for all configurations. Each weighting scheme, including the uniform-weight baseline, is evaluated under these same cost settings to provide a consistent basis for comparison. This evaluation allows the effects of the different line-weighting schemes to be examined independently of changes in the line-switching cost, while also revealing how each agent responds to increasing penalties on line-switching actions.
+
+\noindent\hspace*{1.5em}In addition to the full \(\mu_{\text{line}}\) sensitivity sweeps across the three primary weighting schemes (\(\mathbf{w}^{\text{topo}}\), \(\mathbf{w}^{\text{elec}}\), and \(\mathbf{w}^{\text{comp}}\)), an electrical component ablation study is conducted at the baseline switching-cost setting (\(\mu_{\text{line}} = 0.00\)) by comparing agents trained separately with \(\mathbf{w}^{\text{PI}_v}\) and \(\mathbf{w}^{\text{PI}_p}\) against the hybrid electrical agent (\(\mathbf{w}^{\text{elec}}\)). This ablation isolates whether post-contingency voltage severity or active-power overload severity individually drives mitigation gains, and verifies whether combining both indices in \(\mathrm{PI}_h\) yields superior or complementary performance prior to the full switching-cost sweeps and composite blending.
+
+\cleardoublepage{}
+
+
+\chapter{Preliminary Findings\label{cha:Prelims}}
+
+\noindent\hspace*{1.5em}
+This chapter describes the preliminary work on the Grid2Op 36-bus
+test system. As part of the replication of Dwivedi et al.~\cite{ref1},
+we evaluated the MILP, OptimCVXPY, Do-Nothing and Re-Connection agents, as well as pretrained physics-guided RL
+agents on the same 32 test scenarios. Preliminary work also calculated initial electrical weights for all 59 transmission lines by combining voltage and active-power-flow performance indices from simulated line outages.
+
+\section{Reference Validation}
+
+\noindent\hspace*{1.5em}
+The preliminary work evaluated the reference agents of Dwivedi
+et al.~\cite{ref1} on the Grid2Op 36-bus test system. The evaluation
+used the same 32 test scenarios, each with a horizon of up to 8,062
+time steps. Grid2Op advanced each scenario using
+LightSim2Grid for power-flow calculations. A state was classified as
+critical when the highest line-loading ratio, \(\rho_{\max}\), was at
+least \(0.95\). Survival time was measured as the number of time steps completed in each scenario before episode failure.
+
+\noindent\hspace*{1.5em}
+The accompanying source code repository~\cite{dwivedi_blackout_code}
+provides the physics-guided RL implementation, training and inference
+notebooks, and the Grid2Op dataset archive containing 450 training scenarios and 32 testing scenarios. The hybrid inference notebook,
+\path|inference_anmol_DDQN_Redis+LODF.ipynb|, shows how to evaluate a
+pretrained model on the test scenarios. The \texttt{Final Results/}
+directory contains model checkpoints and saved inference summaries.
+The optimization benchmarks use the Grid2Op MILP agent~\cite{grid2op_milp_code}
+and the L2RPN Baselines implementation of the OptimCVXPY~\cite{optimcvxpy_code} agent.
+
+\subsection{Baseline Agents}
+\noindent\hspace*{1.5em}
+This subsection describes the evaluated baseline agents, their decision-making procedures, and their configurations. Here, an agent refers to a program that observes the simulated grid state and selects an operating action. The mixed-integer linear programming (MILP) and OptimCVXPY agents select actions through mathematical optimization, while the Do-Nothing and Re-Connection agents follow predefined rules. These four agents operate without RL training. The physics-guided RL agent uses a trained neural network to support action selection. All agents are evaluated within the same Grid2Op simulation environment.
+
+\subsubsection{MILP Agent}
+
+\noindent\hspace*{1.5em}
+The mixed-integer linear programming (MILP) agent served as the
+line-switching benchmark. It was configured using
+\texttt{milp\_agent.GLOBAL\_SWITCH} as the agent type, allowing
+line-switching decisions across the network, and
+\texttt{milp\_agent.MIP\_CBC} as the solver type, selecting the
+COIN-OR Branch-and-Cut (CBC) solver. The implementation uses Google
+Operations Research Tools (OR-Tools) to define the decision variables,
+constraints, and objective function, then invokes CBC to solve the
+optimization problem. Switching decisions are represented by integer
+variables, while network constraints use a linearized direct-current
+(DC) power-flow approximation. In critical states, the agent solves
+the MILP problem for the current grid state to select a switching action
+that reduces predicted overloads, with generator outputs held constant in the optimization model.
+
+\noindent\hspace*{1.5em}
+Below the critical threshold, the evaluation script identified
+disconnected lines that were eligible for reconnection. Using Grid2Op,
+it simulated reconnecting each eligible line separately from the same
+grid state. It compared the resulting grid conditions at the next time
+step to choose a single line to reconnect. If no line was eligible,
+it took no action.
+
+\subsubsection{OptimCVXPY Agent}
+
+\noindent\hspace*{1.5em}
+OptimCVXPY served as the continuous generator-redispatch benchmark.
+The evaluation script returned a do-nothing action when
+\(\rho_{\max}<0.95\), bypassing the agent's built-in reconnection mode.
+At or above this threshold, OptimCVXPY used CVXPY to formulate and solve
+a continuous convex optimization problem. The decision variables
+represented changes in active-power generation. The model estimated
+the resulting line flows using DC power-flow approximation and
+enforced power balance at each bus and bounds on allowable redispatch.
+
+\noindent\hspace*{1.5em}
+The objective penalized both large changes in generation and predicted
+line flows above \(90\%\) of their modeled thermal limits. This margin
+encouraged the agent to leave operating headroom on the lines. Renewable
+curtailment bounds were fixed at zero, and the test system had no storage,
+leaving generator redispatch as the only corrective action in this
+configuration.
+
+\subsubsection{Do-Nothing and Re-Connection Agents}
+\label{sec:do_nothing_reconnection}
+
+\noindent\hspace*{1.5em}
+The Do-Nothing agent advanced each scenario without taking corrective
+action. The Re-Connection agent used a greedy strategy by making one
+reconnection decision at a time. Starting from the current grid state,
+it simulated reconnecting each eligible line individually and compared
+the resulting grid conditions at the next time step. It used this
+one-step comparison to choose a single line to reconnect, then repeated
+the process from the updated grid state. If no line was eligible, it
+took no action~\cite{ref1}.
+
+\subsubsection{Physics-Guided RL Agents}
+
+\noindent\hspace*{1.5em}
+The reference RL agents used PTDF and LODF during training to
+estimate how generator redispatch and line switching would
+redistribute power flows~\cite{ref1}. For replication, the authors'
+pretrained models were loaded for four line-switching penalty
+settings, \(\mu_{\mathrm{line}} \in \{0.00, 0.50, 1.00, 1.50\}\),
+with \(\mu_{\mathrm{gen}}=0.00\). During inference, the trained network
+assigned values to candidate actions. The inference procedure checked
+action legality and used simulated outcomes to select an action in
+critical states. The network parameters remained fixed during
+evaluation.
+
+\subsection{Validation Results}
+\label{sec:baseline_replication_results}
+
+\noindent\hspace*{1.5em}
+Table~\ref{tab:baseline_replication} compares the published and
+replicated results. It also includes the Do-Nothing and Re-Connection
+agents as reference checks. Action-type percentages summarize decisions
+during critical states. For the OptimCVXPY replication, distinct
+actions were counted by comparing the exact action vectors within
+each scenario and then averaging the counts over the test set.
+
+\begin{table}[H]
+    \centering
+    \caption{Reference and Replication Results on the Grid2Op 36-Bus Test System}
+    \label{tab:baseline_replication}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{llrrrrrrr}
+        \hline
+        \textbf{Agent Type} & \textbf{Data Source} &
+        \shortstack{\textbf{Avg.\ ST}\\\textbf{(steps)}} &
+        \shortstack{\textbf{Avg.\ AD}\\\textbf{(count)}} &
+        \shortstack{\textbf{Avg.\ AD}\\\textbf{(\%)}} &
+        \shortstack{\textbf{Do-Nothing}\\\textbf{(\%)}} &
+        \shortstack{\textbf{Reconnection}\\\textbf{(\%)}} &
+        \shortstack{\textbf{Removal}\\\textbf{(\%)}} &
+        \shortstack{\textbf{Redispatch}\\\textbf{(\%)}} \\
+        \hline
+
+        MILP
+            & Reference   & 4,062.62 & 6.09 & 5.12 & 12.05 & 1.70 & 86.24 & 0.00 \\
+            & Replication & 4,062.56 & 6.03 & 5.07 & 12.06 & 1.25 & 86.69 & 0.00 \\
+            & \textbf{Difference}
+            & \textbf{0.06} & \textbf{0.06} & \textbf{0.05}
+            & \textbf{0.01} & \textbf{0.45} & \textbf{0.45}
+            & \textbf{0.00} \\
+        \hline
+
+        OptimCVXPY
+            & Reference   & 5,471.84 & 7.03  & --- & 0.00 & 0.00 & 0.00 & 100.00 \\
+            & Replication & 5,515.88 & 11.91 & --- & 0.00 & 0.00 & 0.00 & 100.00 \\
+            & \textbf{Difference}
+            & \textbf{44.04} & \textbf{4.88} & \textbf{---}
+            & \textbf{0.00} & \textbf{0.00} & \textbf{0.00}
+            & \textbf{0.00} \\
+        \hline
+
+        Do-Nothing
+            & Reference   & 4,733.96 & 1.00 & 100.00 & 100.00 & 0.00 & 0.00 & 0.00 \\
+            & Replication & 4,733.97 & 1.00 & 100.00 & 100.00 & 0.00 & 0.00 & 0.00 \\
+            & \textbf{Difference}
+            & \textbf{0.01} & \textbf{0.00} & \textbf{0.00}
+            & \textbf{0.00} & \textbf{0.00} & \textbf{0.00}
+            & \textbf{0.00} \\
+        \hline
+
+        Re-Connection
+            & Reference   & 4,743.87 & 1.09 & 1.82 & 99.90 & 0.10 & 0.00 & 0.00 \\
+            & Replication & 4,743.88 & 1.09 & 1.82 & 99.89 & 0.11 & 0.00 & 0.00 \\
+            & \textbf{Difference}
+            & \textbf{0.01} & \textbf{0.00} & \textbf{0.00}
+            & \textbf{0.01} & \textbf{0.01} & \textbf{0.00}
+            & \textbf{0.00} \\
+        \hline
+
+        Physics-Guided RL (\(\mu_{\mathrm{line}}=0.00\))
+            & Reference   & 7,176.44 & 18.18 & 10.76 & 0.00 & 2.52 & 66.93 & 30.55 \\
+            & Replication & 7,176.44 & 18.22 & 10.78 & 0.00 & 2.52 & 66.92 & 30.56 \\
+            & \textbf{Difference}
+            & \textbf{0.00} & \textbf{0.04} & \textbf{0.02}
+            & \textbf{0.00} & \textbf{0.00} & \textbf{0.01}
+            & \textbf{0.01} \\
+        \hline
+
+        Physics-Guided RL (\(\mu_{\mathrm{line}}=0.50\))
+            & Reference   & 7,033.25 & 9.75 & 5.77 & 1.51 & 0.94 & 39.54 & 58.01 \\
+            & Replication & 7,033.25 & 9.59 & 5.68 & 1.49 & 0.91 & 39.58 & 58.02 \\
+            & \textbf{Difference}
+            & \textbf{0.00} & \textbf{0.16} & \textbf{0.09}
+            & \textbf{0.02} & \textbf{0.03} & \textbf{0.04}
+            & \textbf{0.01} \\
+        \hline
+
+        Physics-Guided RL (\(\mu_{\mathrm{line}}=1.00\))
+            & Reference   & 6,776.65 & 9.06 & 5.36 & 0.00 & 0.90 & 16.24 & 82.85 \\
+            & Replication & 6,776.65 & 8.98 & 5.33 & 0.00 & 0.88 & 16.31 & 82.80 \\
+            & \textbf{Difference}
+            & \textbf{0.00} & \textbf{0.08} & \textbf{0.03}
+            & \textbf{0.00} & \textbf{0.02} & \textbf{0.07}
+            & \textbf{0.05} \\
+        \hline
+
+        Physics-Guided RL (\(\mu_{\mathrm{line}}=1.50\))
+            & Reference   & 7,586.59 & 7.68 & 4.54 & 0.00 & 0.31 & 4.05 & 95.64 \\
+            & Replication & 7,586.59 & 7.69 & 4.55 & 0.00 & 0.31 & 4.05 & 95.64 \\
+            & \textbf{Difference}
+            & \textbf{0.00} & \textbf{0.01} & \textbf{0.01}
+            & \textbf{0.00} & \textbf{0.00} & \textbf{0.00}
+            & \textbf{0.00} \\
+        \hline
+    \end{tabular}
+    }
+    \smallskip
+    \parbox{\linewidth}{\footnotesize
+    ST denotes survival time, and AD denotes action diversity.
+    Differences are absolute and calculated from the displayed values.
+    Differences between percentages are expressed in percentage points.
+    Reference results are based on Dwivedi et al.~\cite{ref1}.
+    Action types outside an agent's
+    action set are shown as zero, and the Do-Nothing agent's diversity
+    is based on its single available action. A dash indicates that a
+    diversity percentage is inapplicable to continuous redispatch.}
+\end{table}
+
+ \noindent\hspace*{1.5em}
+The four physics-guided RL configurations matched the average
+survival times reported by Dwivedi et al.~\cite{ref1} to two decimal
+places. This close agreement is consistent with reusing the authors'
+pretrained models and evaluating them on the same 32 test
+scenarios. Small differences remained in action diversity and in
+the proportions of actions selected. The Do-Nothing and Re-Connection agents each averaged 0.01 more survival steps than their respective reference
+values.
+
+\noindent\hspace*{1.5em}
+The replicated MILP agent averaged 0.06 fewer survival steps than
+the reference, while OptimCVXPY averaged 44.04 more steps, about
+\(0.80\%\) above the published value. The authors' GitHub repository
+does not document the exact settings or package versions used for
+either optimization benchmark. For OptimCVXPY, we used the package
+defaults as a starting point and configured the agent for
+redispatch-only evaluation. The authors may have used different configuration for the said agent.
+
+\section{Initial Electrical Line Weights}
+\noindent\hspace*{1.5em}This preliminary implementation established the computational workflow for evaluating the electrical criticality of individual transmission lines. The following subsections discuss the methods employed, the initial weighting results, and the remaining considerations for refining the line-weighting process.
+
+\subsection{Contingency Analysis and Performance Index Computation}
+\noindent\hspace*{1.5em}The initial electrical line-weighting process was implemented using the contingency analysis functionality of LightSim2Grid, which performs AC power flow calculations using the Newton-Raphson method with the KLU sparse solver (NR\_KLU). This approach was employed to evaluate the effects of independent N-1 transmission line outages on the operating condition of the power system. For each simulation time step, all 59 transmission lines were individually considered as contingencies, and the resulting post-contingency active power flows, current flows, and bus voltage magnitudes were obtained. The corresponding voltage and active power flow performance indices were then calculated using the fixed operating limits and reference values obtained from the simulation environment. These indices were subsequently combined to obtain the hybrid performance index for each contingency.
+
+\noindent\hspace*{1.5em}The computational efficiency of this approach was demonstrated by processing all 59 line contingencies across the 8,062 time steps of a single simulation scenario in approximately 80 to 100 seconds using four CPU threads. This allowed the independent N-1 contingency analysis to be performed across the entire simulation horizon without requiring separate implementations of the underlying power flow calculations.
+
+\subsection{Performance Index Data Storage and Processing}
+\noindent\hspace*{1.5em}The analysis initially encountered memory limitations when attempting to accumulate performance index values from all simulation scenarios within a single in-memory data structure. Since the analysis covers 576 scenarios, each containing 8,062 time steps and 59 line contingencies, storing all computed values simultaneously resulted in excessive memory consumption and out-of-memory (OOM) errors. This limitation was particularly relevant given the available system memory of 16 GB in our setup.
+
+\noindent\hspace*{1.5em}To address this issue, the computed performance indices were stored in Apache Parquet files using its columnar data storage format. Instead of retaining the results from all scenarios in memory, the data from each scenario were saved separately, producing a total of 576 Parquet files.
+
+Each file contains the following columns:
+\par\vspace{-\parskip}
+\begin{itemize}[nosep]
+    \item \texttt{Scenario} identifies the simulation scenario.
+    \item \texttt{Time Step} identifies the corresponding simulation time step.
+    \item \texttt{Contingency} identifies the transmission line considered for the N-1 outage.
+    \item \texttt{Index Type} identifies whether the recorded index is voltage, active power flow, or hybrid.
+    \item \texttt{Performance Index} stores the computed value of the corresponding index.
+    \item \texttt{Solver Status} records whether the post-contingency power flow converged or diverged.
+\end{itemize}
+
+\noindent\hspace*{1.5em}Each contingency and time-step combination produces three records corresponding to the voltage, active power flow, and hybrid performance indices. Invalid or unavailable index values are stored as null entries. This arrangement allows the results to be retained on disk rather than requiring the complete dataset to remain in memory. Furthermore, the columnar format and compression supported by Parquet help reduce storage requirements and facilitate subsequent retrieval and processing of the recorded data.
+
+\noindent\hspace*{1.5em}Following data collection, the stored hybrid performance indices were processed using Polars to calculate the initial electrical line weights. Since the complete dataset contains hundreds of millions of records, loading all Parquet files into memory simultaneously would introduce the same memory limitations encountered during the initial data collection.
+
+\noindent\hspace*{1.5em}To avoid this, Polars LazyFrames were used to construct and optimize the data processing operations before execution. The Parquet files were scanned directly, allowing the required operations to be performed through a lazy query. The streaming execution engine was also utilized to process the data incrementally, reducing the need to load the entire dataset into memory at once. The query was further optimized so that the final result was collected only after all required operations had been defined. This approach was necessary because using Polars and lazy execution alone does not eliminate the possibility of OOM errors. Inefficient query construction can still result in excessive memory consumption, as encountered during the initial development. Through these adjustments, the performance indices from all 576 scenarios could be processed to obtain the initial electrical line weights within the available memory constraints.
+
+\subsection{Initial Weighting Results}
+\noindent\hspace*{1.5em}The resulting initial electrical line weights are presented in Table~\ref{tab:pi_line_weights}. The table contains the aggregated hybrid performance index, the number of valid and invalid cases, and the computed weight for each transmission line contingency.
+
+\begin{table}[H]
+    \centering
+    \caption{Initial Electrical Line Weights}
+    \label{tab:pi_line_weights}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{rrrrr@{\hspace{12pt}}rrrrr}
+        \hline
+        \shortstack{\textbf{Line}\\\textbf{ID}} &
+        \shortstack{\textbf{Aggregated}\\\textbf{PI}} &
+        \shortstack{\textbf{Valid}\\\textbf{Cases}} &
+        \shortstack{\textbf{Invalid}\\\textbf{Cases}} &
+        \shortstack{\textbf{Computed}\\\textbf{Weight}} &
+        \shortstack{\textbf{Line}\\\textbf{ID}} &
+        \shortstack{\textbf{Aggregated}\\\textbf{PI}} &
+        \shortstack{\textbf{Valid}\\\textbf{Cases}} &
+        \shortstack{\textbf{Invalid}\\\textbf{Cases}} &
+        \shortstack{\textbf{Computed}\\\textbf{Weight}} \\
+        \hline
+        47 & 3.245432 & 4,643,712 & 0 & 1.313973 &  8 & 1.721025 & 4,643,712 & 0 & 1.005381 \\
+        57 & 3.114260 & 4,643,712 & 0 & 1.287419 & 48 & 1.714440 & 4,643,712 & 0 & 1.004048 \\
+        55 & 3.068626 & 4,643,712 & 0 & 1.278182 & 49 & 1.714440 & 4,643,712 & 0 & 1.004048 \\
+        28 & 2.521272 & 4,643,712 & 0 & 1.167378 & 14 & 1.712816 & 4,643,712 & 0 & 1.003719 \\
+        26 & 2.456956 & 4,643,712 & 0 & 1.154359 & 18 & 1.707561 & 4,643,712 & 0 & 1.002656 \\
+        40 & 2.314401 & 4,643,712 & 0 & 1.125501 & 24 & 1.707403 & 4,643,712 & 0 & 1.002624 \\
+        42 & 2.275987 & 4,643,712 & 0 & 1.117724 &  6 & 1.707099 & 4,643,712 & 0 & 1.002562 \\
+        34 & 2.271889 & 4,643,712 & 0 & 1.116895 & 39 & 1.704655 & 4,643,712 & 0 & 1.002067 \\
+        58 & 2.106426 & 4,643,712 & 0 & 1.083399 & 43 & 1.703714 & 4,643,712 & 0 & 1.001877 \\
+        46 & 1.995701 & 4,643,712 & 0 & 1.060985 &  7 & 1.703401 & 4,643,712 & 0 & 1.001813 \\
+        41 & 1.976265 & 4,643,712 & 0 & 1.057050 & 16 & 1.702373 & 4,643,712 & 0 & 1.001605 \\
+        19 & 1.956426 & 4,643,712 & 0 & 1.053034 &  9 & 1.702097 & 4,643,712 & 0 & 1.001549 \\
+        35 & 1.818376 & 4,643,712 & 0 & 1.025088 & 44 & 1.702055 & 4,643,712 & 0 & 1.001541 \\
+        25 & 1.803472 & 4,643,712 & 0 & 1.022071 &  5 & 1.701648 & 4,643,712 & 0 & 1.001459 \\
+        31 & 1.776593 & 4,643,712 & 0 & 1.016630 &  0 & 1.700060 & 4,643,712 & 0 & 1.001137 \\
+        21 & 1.750127 & 4,643,712 & 0 & 1.011272 & 51 & 1.697709 & 4,643,712 & 0 & 1.000661 \\
+        30 & 1.739384 & 4,643,712 & 0 & 1.009097 & 22 & 1.697219 & 4,643,712 & 0 & 1.000562 \\
+        23 & 1.738599 & 4,643,712 & 0 & 1.008939 & 13 & 1.694659 & 4,643,712 & 0 & 1.000044 \\
+        10 & 1.738452 & 4,643,712 & 0 & 1.008909 & 33 & 1.587199 & 4,643,712 & 0 & 0.978290 \\
+        15 & 1.735292 & 4,643,712 & 0 & 1.008269 & 56 & 1.584261 & 4,118,141 & 525,571 & 0.977695 \\
+        53 & 1.734834 & 4,643,712 & 0 & 1.008177 & 45 & 1.567865 & 4,071,872 & 571,840 & 0.974376 \\
+        52 & 1.734150 & 4,643,712 & 0 & 1.008038 & 32 & 1.548621 & 4,643,712 & 0 & 0.970481 \\
+        36 & 1.733952 & 4,643,712 & 0 & 1.007998 &  4 & 0.798653 & 1,049,857 & 3,593,855 & 0.818661 \\
+        27 & 1.729353 & 4,643,712 & 0 & 1.007067 & 20 & 0.529832 & 1,052,543 & 3,591,169 & 0.764243 \\
+        38 & 1.726637 & 4,643,712 & 0 & 1.006517 & 12 & 0.292200 & 776,525 & 3,867,187 & 0.716138 \\
+        50 & 1.726343 & 4,643,712 & 0 & 1.006458 &  1 & 0.240539 & 791,745 & 3,851,967 & 0.705680 \\
+        54 & 1.725152 & 4,643,712 & 0 & 1.006217 &  3 & 0.234047 & 791,745 & 3,851,967 & 0.704366 \\
+        37 & 1.723856 & 4,643,712 & 0 & 1.005954 & 11 & 0.212145 & 776,525 & 3,867,187 & 0.699932 \\
+        17 & 1.722591 & 4,643,712 & 0 & 1.005698 &  2 & 0.000000 & 0 & 4,643,712 & 0.656987 \\
+        29 & 1.721615 & 4,643,712 & 0 & 1.005501 & & & & & \\
+        \hline
+    \end{tabular}%
+    }
+
+    \smallskip
+    \parbox{\linewidth}{\footnotesize
+    PI denotes performance index. Each line ID identifies the line
+    removed in the corresponding contingency. Entries are ordered
+    by descending weight, reading down the left block and then
+    down the right block.}
+\end{table}
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/line-weights.png}
+    \caption{Initial Electrical Line Weights on the Grid2Op 36-Bus Test System}
+    \label{fig:pi_line_weights}
+\end{figure}
+
+\noindent\hspace*{1.5em}Based on the computed results, line 47 obtains the highest weight of 1.313973, indicating the greatest electrical criticality among the evaluated transmission lines. Conversely, line 2 obtains the lowest weight of 0.656987, indicating the lowest computed electrical criticality. These values are also reflected in Figure~\ref{fig:pi_line_weights}, where the computed weight of each transmission line is displayed alongside its corresponding line identifier.
+
+\noindent\hspace*{1.5em}The valid and invalid case counts indicate the number of post-contingency power flow evaluations that converged and diverged, respectively, across the simulation scenarios and time steps. Valid cases represent converged evaluations for which the hybrid performance index could be computed, whereas invalid cases represent evaluations in which the power flow solver did not converge. These cases may arise from conditions such as network islanding or other causes of power flow non-convergence.
+
+\subsection{Remaining Considerations}
+\noindent\hspace*{1.5em}Although the initial electrical line weights were successfully obtained, the current implementation primarily accounts for valid post-contingency operating conditions. Special post-contingency cases, particularly network islanding and power flow non-convergence, have not yet been explicitly handled in the line-weight formulation. As reflected in Table~\ref{tab:pi_line_weights}, some contingencies contain substantial numbers of invalid cases, while line 2 has no valid evaluations at all. Consequently, assigning electrical criticality based only on the currently processed performance indices may not adequately represent the severity of these contingencies.
+
+The remaining work therefore involves developing an appropriate treatment for special post-contingency conditions. This will allow contingencies that cannot produce valid post-contingency performance indices to be incorporated more appropriately into the electrical line-weight formulation.
+
+\section{Workload and Time Estimates}
+
+\noindent\hspace*{1.5em}
+\noindent\hspace*{1.5em}
+Table~\ref{tab:preliminary_workload_runtime} summarizes the
+computational workload and recorded completion times for agent
+training, inference, and line-weight calculation on the Grid2Op
+36-bus test system. The training workload is measured in interactions
+between the agent and the simulator, and the inference workload is
+based on the full duration of the test scenarios. For line weighting,
+each contingency case represents the outage of one line. The
+performance-index method repeats these outage tests at each time
+step because demand and generation vary throughout a scenario.
+The centrality method evaluates each outage once on the base
+topology to measure its effect on network structure. The recorded
+runtimes help estimate the computing time needed for the remaining
+experiments.
+
+\begin{table}[H]
+    \centering
+    \caption{Preliminary Computational Workload and Recorded Runtime}
+    \label{tab:preliminary_workload_runtime}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}p{0.49\linewidth}rr@{}}
+        \hline
+        \textbf{Computational Task} &
+        \textbf{Total Workload} &
+        \shortstack{\textbf{Recorded}\\\textbf{Completion Time}} \\
+        \hline
+        \textbf{Offline agent training}\newline
+        450 training scenarios
+        & 100,000 steps & 25~h 33~min 22.79~s \\
+        \hline
+        \textbf{Online agent inference}\newline
+        32 test scenarios with up to 8,062 time steps each
+        & 257,984 steps & 23~min 4.50~s \\
+        \hline
+        \textbf{Performance-index-based line weighting}\newline
+        576 scenarios with 8,062 time steps each and
+        59 \(N-1\) contingency analyses per time step
+        & 273,979,008 analyses & 13~h 54~min 18.24~s \\
+        \hline
+        \textbf{Network-centrality-based line weighting}\newline
+        One base topology with 59 \(N-1\) contingency analyses
+        & 59 analyses & --- \\
+        \hline
+    \end{tabular}
+
+    \smallskip
+    \parbox{\linewidth}{\footnotesize
+    The inference workload is based on all test scenarios.
+    Dividing the recorded inference time by this workload gives
+    5.3666~ms per single inference. Recorded times depend on
+    the hardware used. A dash indicates that the corresponding
+    task has not yet been performed and, therefore, no completion
+    time has been recorded.}
+\end{table}
+
+\cleardoublepage{}
+
+
+\chapter{Project Schedule and Deliverables\label{cha:Project-Sked}}
+\section{Gantt Chart}
+\noindent\hspace*{1.5em}Table~\ref{tab:gantt_chart} outlines the 15-week project schedule. The first half (Weeks~1--8) covers offline weight generation across all 576 scenarios, single-penalty ($\mu_{\text{line}} = 0.0$) RL training for the Topological ($\mathbf{w}^{\text{topo}}$), individual component analysis ($\mathbf{w}^{\text{PI}_v}$, $\mathbf{w}^{\text{PI}_p}$), and Electrical Hybrid ($\mathbf{w}^{\text{elec}}$) agents, and initial test-set evaluation. The second half (Weeks~9--15) covers composite weight synthesis ($\mathbf{w}^{\text{comp}}$), full $\mu_{\text{line}}$ experimental sweeps across the three primary weighting schemes, final 32-scenario inference, and manuscript finalization. Table~\ref{tab:task_division} summarizes task ownership across all three team members.
+
+\section{Halfway-point Deliverables}
+\noindent\hspace*{1.5em}By the end of Week~8, the group will deliver four finalized line-weight vectors, namely the topological weight vector ($\mathbf{w}^{\text{topo}}$), the individual voltage- and power-flow-based component vectors ($\mathbf{w}^{\text{PI}_v}$ and $\mathbf{w}^{\text{PI}_p}$), and the combined electrical weight vector ($\mathbf{w}^{\text{elec}}$). These vectors will be integrated into the RL reward formulation to produce four initial trained agent configurations, corresponding to the Topological, $\text{PI}_v$, $\text{PI}_p$, and Electrical Hybrid weighting schemes, all trained at the initial setting of $\mu_{\text{line}} = 0.0$. Initial inference will be conducted on the 32 testing scenarios to obtain performance metrics and select the corresponding best-performing model checkpoints ($\theta^*$). The $\text{PI}_v$ and $\text{PI}_p$ agents serve as single-index ablation variants for examining the individual contributions of voltage deviations and branch loading, respectively, while the Topological and Electrical Hybrid agents provide the initial models for the subsequent full experimental evaluation. Table~\ref{tab:halfway_deliverables} summarizes the concrete midterm outputs and member ownership for each deliverable.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Week 8 Halfway-Point Deliverables}
+\label{tab:halfway_deliverables}
+\small
+\begin{tabular}{@{}p{0.23\textwidth}p{0.43\textwidth}p{0.18\textwidth}p{0.08\textwidth}@{}}
+\toprule
+\textbf{Deliverable} & \textbf{Concrete Output} & \textbf{Owner} & \textbf{Due} \\ \midrule
+Baseline \& GitHub Setup &
+Set up GitHub environment and metric scripts &
+All &
+W1 \\ \midrule
+Topological Weights ($\mathbf{w}^{\text{topo}}$) &
+Multigraph centrality script + validated 59-line vector &
+Chauncie &
+W4 \\ \midrule
+Electrical Component \& Hybrid Weights ($\mathbf{w}^{\text{PI}_v}$, $\mathbf{w}^{\text{PI}_p}$, $\mathbf{w}^{\text{elec}}$) &
+576-scenario $N{-}1$ ACPF $\text{PI}_v$, $\text{PI}_p$, and $\text{PI}_h$ scripts + validated 59-line vectors &
+Dwight ($\text{PI}_v$), Kylle ($\text{PI}_p$), All ($\text{PI}_h$) &
+W4 \\ \midrule
+Initial Trained RL Agents ($\mu_{\text{line}} = 0.0$) &
+Reward-integrated repo + trained checkpoints for Topological, $\text{PI}_v$, $\text{PI}_p$, and Electrical Hybrid ($\text{PI}_h$) agents &
+Chauncie (Topo), Dwight ($\text{PI}_v$), Kylle ($\text{PI}_p$), All (Hybrid) &
+W5--W7 \\ \midrule
+Initial Test Results \& Midterm Report &
+Initial test-set inference metrics (vs.\ uniform baseline), best-model ($\theta^*$) selection, $\text{PI}_v$/$\text{PI}_p$/$\text{PI}_h$, and midterm write-up &
+All &
+W7--W8 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\section{Final Deliverables}
+\noindent\hspace*{1.5em}By the end of Week~15, the group will deliver three final RL models based on the Topological ($\mathbf{w}^{\text{topo}}$), Electrical Hybrid ($\mathbf{w}^{\text{elec}}$), and Composite ($\mathbf{w}^{\text{comp}}$) weighting schemes, together with their corresponding finalized 59-line weight vectors and trained model checkpoints. For the Topological and Electrical Hybrid models, the final set of checkpoints will comprise the initial $\mu_{\text{line}} = 0.0$ models developed during the first half and the additional models trained at $\mu_{\text{line}} \in \{0.5, 1.0, 1.5\}$ during the second half. In contrast, the Composite models will be trained at all four settings, $\mu_{\text{line}} \in \{0.0, 0.5, 1.0, 1.5\}$, as this weighting scheme is introduced during the second half. Final inference will be conducted across the 32 testing scenarios for all three weighting schemes to evaluate their performance. Additional deliverables include the completed research manuscript, documented codebase, and final capstone presentation.
+
+\noindent\hspace*{1.5em}The implementation schedule for these deliverables is presented in Table~\ref{tab:gantt_chart}, which outlines the activities and their corresponding timelines across the 15-week project period, together with the assigned team members. Table~\ref{tab:task_division} further summarizes the distribution of responsibilities among the three members, distinguishing their respective tasks during the first and second halves of the project.
+
+\begin{table}[htbp]
+\centering
+\caption{Capstone Project Gantt Chart and Member Task Allocation}
+\label{tab:gantt_chart}
+\vspace{0.3em}
+{\footnotesize
+\textbf{Legend:}\quad
+\colorbox{cyan!65}{\phantom{x}}~Chauncie \quad
+\colorbox{green!55}{\phantom{x}}~Dwight \quad
+\colorbox{red!60}{\phantom{x}}~Kylle \quad
+\colorbox{yellow!75}{\phantom{x}}~All Members \quad
+\colorbox{blue!20}{\phantom{x}}~Recurring (All)
+}\\[0.5em]
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\rowcolor{gray!35}
+\textbf{Phase / Deliverable Task} & \textbf{W1} & \textbf{W2} & \textbf{W3} & \textbf{W4} & \textbf{W5} & \textbf{W6} & \textbf{W7} & \textbf{W8} & \textbf{W9} & \textbf{W10} & \textbf{W11} & \textbf{W12} & \textbf{W13} & \textbf{W14} & \textbf{W15} \\ \hline
+
+% --- FIRST HALF ---
+\gP \multicolumn{16}{|l|}{\textcolor{white}{\textbf{FIRST HALF DELIVERABLES (Weights + Initial Trained RL Agents \& Test Results at $\mu_{\text{line}} = 0.0$)}}} \\ \hline
+\gH \multicolumn{16}{|l|}{\textbf{Environment Prep \& Baseline Verification}} \\ \hline
+Finalize experiment logging \& verified GitHub baseline metrics & \gY & & & & & & & & & & & & & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Topological Weighting Module ($\mathbf{w}^{\text{topo}}$)}} \\ \hline
+Build 36-bus, 59-line \texttt{MultiGraph} \& conductance graph & \gC & \gC & & & & & & & & & & & & & \\ \hline
+$N{-}1$ islanding detection \& $\Delta C_B, \Delta C_C, \Delta C_{\text{CFB}}$ sweep & & \gC & \gC & & & & & & & & & & & & \\ \hline
+Normalize \& validate topological vector $\mathbf{w}^{\text{topo}}$ & & & \gC & \gC & & & & & & & & & & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Electrical Weighting Module ($\mathbf{w}^{\text{PI}_v}, \mathbf{w}^{\text{PI}_p}, \mathbf{w}^{\text{elec}}$)}} \\ \hline
+576-scenario $N{-}1$ AC power-flow contingency sweep ($\text{PI}_v$) & \gG & \gG & & & & & & & & & & & & & \\ \hline
+576-scenario $N{-}1$ AC power-flow contingency sweep ($\text{PI}_p$) & \gR & \gR & & & & & & & & & & & & & \\ \hline
+Compute $\text{PI}_v$ \& handle non-convergent/islanding cases & & \gG & \gG & & & & & & & & & & & & \\ \hline
+Compute $\text{PI}_p$ \& handle non-convergent/islanding cases & & \gR & \gR & & & & & & & & & & & & \\ \hline
+Normalize \& validate voltage-based vector $\mathbf{w}^{\text{PI}_v}$ & & & & \gG & & & & & & & & & & & \\ \hline
+Normalize \& validate power-flow-based vector $\mathbf{w}^{\text{PI}_p}$ & & & & \gR & & & & & & & & & & & \\ \hline
+Combine $\text{PI}_v$ + $\text{PI}_p$ into $\text{PI}_h$ \& normalize $\mathbf{w}^{\text{elec}}$ & & & & \gY & & & & & & & & & & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Initial Training (Single $\mu_{\text{line}} = 0.0$)}} \\ \hline
+Embed $\mathbf{w}^{\text{topo}}$, $\mathbf{w}^{\text{PI}_v}$, $\mathbf{w}^{\text{PI}_p}$, and $\mathbf{w}^{\text{elec}}$ into RL reward equation & & & & \gY & & & & & & & & & & & \\ \hline
+Full 25-hr training: Topological RL ($\mathbf{w}^{\text{topo}}$, $\mu_{\text{line}} = 0.0$) & & & & & \gC & \gC & & & & & & & & & \\ \hline
+Full 25-hr training: Voltage-PI RL ($\mathbf{w}^{\text{PI}_v}$, $\mu_{\text{line}} = 0.0$) & & & & & \gG & \gG & & & & & & & & & \\ \hline
+Full 25-hr training: Power-Flow-PI RL ($\mathbf{w}^{\text{PI}_p}$, $\mu_{\text{line}} = 0.0$) & & & & & \gR & \gR & & & & & & & & & \\ \hline
+Full 25-hr training: Electrical Hybrid RL ($\mathbf{w}^{\text{elec}}$, $\mu_{\text{line}} = 0.0$) & & & & & & \gY & \gY & & & & & & & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Initial Testing (Single $\mu_{\text{line}} = 0.0$)}} \\ \hline
+Initial test inference \& $\theta^*$ selection (Topo, $\text{PI}_v$, $\text{PI}_p$) & & & & & & & \gY & & & & & & & & \\ \hline
+Initial test inference \& $\theta^*$ selection ($\text{PI}_h$)  & & & & & & & & \gY & & & & & & & \\ \hline
+
+% --- SECOND HALF ---
+\gP \multicolumn{16}{|l|}{\textcolor{white}{\textbf{FINAL HALF DELIVERABLES (Composite Weighting, Full $\mu_{\text{line}}$ Sweeps \& Final Defense)}}} \\ \hline
+\gH \multicolumn{16}{|l|}{\textbf{Composite Weighting Module ($\mathbf{w}^{\text{comp}}$)}} \\ \hline
+Synthesize composite weight vector $\mathbf{w}^{\text{comp}}$ ($\alpha$-blending \& mean-1 norm) & & & & & & & & & \gG & & & & & & \\ \hline
+Verify composite scores, normalization, and branch ordering & & & & & & & & & \gR & \gR & & & & & \\ \hline
+Embed $\mathbf{w}^{\text{comp}}$ into RL reward \& configure $\mu_{\text{line}}$ sweep scripts & & & & & & & & & \gC & \gC & & & & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Full $\mu_{\text{line}}$ Experimental Sweeps}} \\ \hline
+Full 25-hr training: Topological RL ($\mathbf{w}^{\text{topo}}$, $\mu_{\text{line}} \in \{0.5, 1.0, 1.5\}$) & & & & & & & & & & \gC & \gC & \gC & & & \\ \hline
+Full 25-hr training: Electrical Hybrid RL ($\mathbf{w}^{\text{elec}}$, $\mu_{\text{line}} \in \{0.5, 1.0, 1.5\}$) & & & & & & & & & & \gG & \gG & \gG & & & \\ \hline
+Full 25-hr training: Composite RL ($\mathbf{w}^{\text{comp}}$, $\mu_{\text{line}} \in \{0.0, 0.5, 1.0, 1.5\}$) & & & & & & & & & & \gR & \gR & \gR & & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Testing, Data Analysis \& System Validation}} \\ \hline
+Run final 32-scenario inference (Topological agents) & & & & & & & & & & & & \gC & & & \\ \hline
+Run final 32-scenario inference (Electrical Hybrid agents) & & & & & & & & & & & & \gG & & & \\ \hline
+Run final 32-scenario inference (Composite agents) & & & & & & & & & & & & \gR & & & \\ \hline
+Quantitative analysis: ST, action type \& diversity  & & & & & & & & & & & & \gY & \gY & & \\ \hline
+
+\gH \multicolumn{16}{|l|}{\textbf{Documentation \& Final Deliverables}} \\ \hline
+Codebase cleanup \& reproducibility documentation & & & & & & & & & & & & & \gY & \gY & \\ \hline
+Research manuscript drafting, revision \& finalization & & & & & & & & & & & & & \gY & \gY & \gY \\ \hline
+Final presentation, results walkthrough \& capstone defense & & & & & & & & & & & & & & \gY & \gY \\ \hline
+
+% --- COMMUNICATIONS ---
+\gH \multicolumn{16}{|l|}{\textbf{Communications}} \\ \hline
+Team Meeting & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB \\ \hline
+Weekly Progress Report & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB \\ \hline
+Adviser Consultation & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB & \gB \\ \hline
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Division of Responsibilities Across Team Members}
+\label{tab:task_division}
+\small
+\begin{tabular}{@{}p{0.15\textwidth}p{0.40\textwidth}p{0.39\textwidth}@{}}
+\toprule
+\textbf{Member} & \textbf{First Half (Weeks 1--8)} & \textbf{Second Half (Weeks 9--15)} \\ \midrule
+\textbf{Chauncie} &
+Build 36-bus \texttt{MultiGraph} and conductance graph; run $N{-}1$ islanding and centrality sweep ($\Delta C_B, \Delta C_C, \Delta C_{\text{CFB}}$); normalize $\mathbf{w}^{\text{topo}}$; train Topological RL ($\mu_{\text{line}} = 0.0$). &
+Embed $\mathbf{w}^{\text{comp}}$ into RL reward and configure sweep scripts; execute Topological RL training across $\mu_{\text{line}} \in \{0.5, 1.0, 1.5\}$; run final Topological inference. \\ \midrule
+\textbf{Dwight} &
+Run 576-scenario $N{-}1$ ACPF sweep for $\text{PI}_v$; handle non-convergent cases; normalize $\mathbf{w}^{\text{PI}_v}$; train Voltage-PI contribution RL ($\mu_{\text{line}} = 0.0$). &
+Synthesize $\mathbf{w}^{\text{comp}}$ ($\alpha$-blending and mean-1 normalization); execute Electrical Hybrid RL ($\mathbf{w}^{\text{elec}}$) training across $\mu_{\text{line}} \in \{0.5, 1.0, 1.5\}$; run final Electrical Hybrid inference. \\ \midrule
+\textbf{Kylle} &
+Run 576-scenario $N{-}1$ ACPF sweep for $\text{PI}_p$; handle non-convergent cases; normalize $\mathbf{w}^{\text{PI}_p}$; train Power-Flow-PI contribution RL ($\mu_{\text{line}} = 0.0$). &
+Verify composite scores, normalization, and branch ordering; execute Composite RL ($\mathbf{w}^{\text{comp}}$) training across $\mu_{\text{line}} \in \{0.0, 0.5, 1.0, 1.5\}$; run final Composite inference. \\ \midrule
+\textbf{All Members} &
+Finalize verified GitHub baseline metrics and logging (W1); combine $\text{PI}_v + \text{PI}_p$ into $\mathbf{w}^{\text{elec}}$ and embed all weight vectors into RL reward (W4); train Electrical Hybrid RL at $\mu_{\text{line}} = 0.0$ (W6--W7); run initial test-set inference (W7--W8). &
+Consolidate quantitative metrics (Average Survival Time, Action Type Distribution, Average Action Diversity); clean codebase; finalize manuscript and capstone defense. \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\cleardoublepage{}
+
+\printbibliography
+
+\end{document}

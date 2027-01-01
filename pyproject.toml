@@ -1,0 +1,22 @@
+[project]
+name = "capstone"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "cvxpy>=1.10.0",
+    "grid2op>=1.13.0",
+    "ipykernel>=7.4.0",
+    "keras>=3.16.0",
+    "l2rpn-baselines>=0.8.0",
+    "lightsim2grid>=1.4.0",
+    "matplotlib>=3.11.2",
+    "milp-agent",
+    "networkx>=3.7",
+    "numba>=0.68.1",
+    "polars>=2.2.0",
+    "tensorboard>=2.22.0",
+    "tensorflow>=2.22.1",
+]
+
+[tool.uv.sources]
+milp-agent = { git = "https://github.com/Grid2op/grid2op-milp-agent.git" }

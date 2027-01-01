@@ -1,0 +1,46 @@
+[init]
+defaultBranch = master
+
+[credential]
+helper = manager
+
+[help]
+format = web
+
+[core]
+symlinks = false
+autocrlf = true
+fscache = true
+longpaths = true
+
+[color]
+interactive = true
+ui = auto
+
+[pull]
+rebase = false
+
+[rebase]
+autosquash = true
+
+[alias]
+cl = clone --verbose
+cm = !git add --all && git commit --message
+lg = log --oneline --graph
+pl = pull origin
+ps = push origin
+rc = rebase --continue
+rs = !git reset --mixed HEAD~1 && git push --force-with-lease origin HEAD
+ru = remote update
+st = status --short --branch
+up = !git remote update && git pull --ff-only origin
+us = restore --staged :/
+
+[diff "astextplain"]
+textconv = astextplain
+
+[filter "lfs"]
+clean = git-lfs clean -- %f
+smudge = git-lfs smudge -- %f
+process = git-lfs filter-process
+required = true

@@ -1,0 +1,60 @@
+<mxfile host="Electron">
+  <diagram name="Source Methodology" id="uWx6osRVINEf7nEcSKSF">
+    <mxGraphModel dx="1166" dy="704" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="620" math="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#1E3A5F;strokeWidth=2.5;" value="" vertex="1">
+          <mxGeometry height="580" width="1120" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-8" edge="1" parent="1" source="agent_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;strokeWidth=2;" target="-ZF2qECmWxHpNO9MjvP7-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agent_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;fontFamily=Cambria Math;fontSize=14;fontColor=#000000;verticalAlign=middle;" value="&lt;b style=&quot;font-size:16px;&quot;&gt;Physics-Guided RL Agent&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;(Double Dueling \(\text{DQN}_\theta\) Controller)&lt;/b&gt;&lt;hr style=&quot;border: 1px solid rgb(0, 0, 0);&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;line-height:1.35;&quot;&gt;• Activated at critical states:&lt;br&gt;&amp;nbsp;&amp;nbsp;\(\max_{i \in [L]} \rho_i[n] \ge \eta\)&lt;br&gt;• &lt;b&gt;Explore (\(\epsilon_n\)):&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Filter \(\mathcal{R}_{\text{line}}^{\text{eff}}[n]\) via PTDF/LODF&lt;br&gt;• &lt;b&gt;Exploit (\(1-\epsilon_n\)):&lt;/b&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;\(Q_\theta(\mathbf{S},a) = V_\theta(\mathbf{S}) + A_\theta(\mathbf{S},a)\)&lt;br&gt;&amp;nbsp;&amp;nbsp;Top-5 legal \(Q\)-values via \(\tilde{r}[n]\)&lt;br&gt;• &lt;b&gt;Update \(\theta\):&lt;/b&gt; Prioritized Replay &amp;amp;&lt;br&gt;&amp;nbsp;&amp;nbsp;Target \(\text{DQN}_{\theta^-}\) (TD Learning)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="285" x="45" y="145.5" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-6" edge="1" parent="1" source="env_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;" target="-ZF2qECmWxHpNO9MjvP7-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="env_box" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2.5;fontFamily=Cambria Math;fontSize=14;fontColor=#000000;verticalAlign=middle;" value="&lt;b style=&quot;font-size:16px;&quot;&gt;Power Grid Environment&lt;/b&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;&quot;&gt;(Grid2Op AC Simulator)&lt;/b&gt;&lt;hr style=&quot;border:1px solid #000000;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:6px;line-height:1.35;&quot;&gt;&amp;bull; Unknown transition kernel:&lt;br&gt;&amp;nbsp;&amp;nbsp;\(\mathbf{S}[n+1] \sim \mathbb{P}(\mathbf{S} \mid \mathbf{S}[n], a[n])\)&lt;br&gt;&amp;bull; Executes remedial action \(a[n]\)&lt;br&gt;&amp;nbsp;&amp;nbsp;at 5-min step \(n \in \{1,\dots,T\}\)&lt;br&gt;&amp;bull; Applies stochastic load \(\mathbf{D}[n+1]\)&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;amp; solves AC power flow \(\mathbf{F}[n+1]\)&lt;br&gt;&amp;bull; Enforces operational constraints:&lt;br&gt;&amp;nbsp;&amp;nbsp;Switch cooldown \(\tau_D = 3\) steps&lt;br&gt;&amp;nbsp;&amp;nbsp;Failure cooldown \(\tau_F = 12\) steps&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="285" x="830" y="145.5" as="geometry" />
+        </mxCell>
+        <mxCell id="ShgDfQROukRXepS3CYrm-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="497.5" as="sourcePoint" />
+            <mxPoint x="370" y="498.0240963855422" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_rew1" edge="1" parent="1" source="env_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=classic;endFill=1;exitX=0.5;exitY=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="-ZF2qECmWxHpNO9MjvP7-5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="800" y="497.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arr_rew2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=2;dashed=1;endArrow=classic;endFill=1;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="agent_box">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="360" y="497.5" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ShgDfQROukRXepS3CYrm-3" edge="1" parent="1" source="agent_box" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="agent_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-9" edge="1" parent="1" source="-ZF2qECmWxHpNO9MjvP7-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;" target="env_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Cambria Math;fontSize=14;fontColor=#000000;verticalAlign=middle;" value="&lt;b style=&quot;font-size:15px;&quot;&gt;1. Hybrid Remedial Action: \(a[n] \in \mathcal{A}_{\text{line}} \cup \mathcal{A}_{\text{gen}}\)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;• &lt;b&gt;Line Switching (\(\mathcal{A}_{\text{line}}\)):&lt;/b&gt; Remove line \(\ell\)&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;, reconnect line \(\ell\),&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(237, 237, 237));&quot;&gt;&amp;nbsp; &amp;nbsp;or do-nothing&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;• &lt;b&gt;Generator Redispatch (\(\mathcal{A}_{\text{gen}}\)):&lt;/b&gt; Balanced \(\sum_{j=1}^{G} \Delta \tilde{G}_j[n] = 0\),&lt;/div&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;&amp;nbsp; &amp;nbsp;\(\Delta \tilde{G}_j[n] \in \{-\delta, 0, +\delta\}\) within ramp limits \(\Delta G_j^{\max}\)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="435" x="362.5" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-4" edge="1" parent="1" source="-ZF2qECmWxHpNO9MjvP7-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeWidth=2;" target="agent_box" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Cambria Math;fontSize=14;fontColor=#000000;verticalAlign=middle;" value="&lt;b style=&quot;font-size:15px;&quot;&gt;2. MDP State Observation: \(\mathbf{S}[n+1] \in \mathcal{S}\)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;• &lt;b&gt;Sliding Window:&lt;/b&gt; \(\mathbf{S}[n] = [\mathbf{X}[n-(\kappa-1)], \dots, \mathbf{X}[n]]^\top\)&lt;br&gt;• &lt;b&gt;Electrical Features:&lt;/b&gt; Risk margins \(\rho_\ell = A_\ell / A_\ell^{\max}\),&lt;/div&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;&amp;nbsp; &amp;nbsp;line flows \(F_\ell\), generation \(\mathbf{G}[n]\), and load demand \(\mathbf{D}[n]\)&lt;br&gt;• &lt;b&gt;Topological Status:&lt;/b&gt; Line status \(\Omega_\ell\), overflow, and cooldown&lt;/div&gt;&lt;div style=&quot;text-align:left;padding-left:10px;padding-top:4px;line-height:1.35;&quot;&gt;&amp;nbsp; &amp;nbsp;timers&lt;/div&gt;" vertex="1">
+          <mxGeometry height="155" width="435" x="362.5" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="-ZF2qECmWxHpNO9MjvP7-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Cambria Math;fontSize=14;fontColor=#000000;verticalAlign=middle;" value="&lt;b style=&quot;font-size:15px;&quot;&gt;3. Immediate Reward Feedback: \(r[n] \in \mathcal{R}\)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;padding-top:6px;line-height:1.4;&quot;&gt;\(\displaystyle r[n] = \sum_{\ell=1}^{L} \left(1 - \rho_\ell^2[n]\right) - \mu_{\text{gen}} \sum_{j=1}^{G} c_j^{\text{gen}} \Delta \tilde{G}_j[n] - \mu_{\text{line}} \sum_{\ell=1}^{L} c_\ell^{\text{line}} W_\ell[n]\)&lt;br&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="155" width="435" x="362.5" y="421" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

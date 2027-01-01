@@ -1,0 +1,12 @@
+[
+    // EDITOR
+    {"key": "ctrl+k l", "command": "editor.action.showDefinitionPreviewHover"},
+
+    // WORKBENCH
+    {"key": "ctrl+tab", "command": "workbench.action.nextEditor"},
+    {"key": "ctrl+shift+tab", "command": "workbench.action.previousEditor"},
+    {"key": "alt+down", "command": "-workbench.action.terminal.focusNextPane"},
+    {"key": "alt+right", "command": "-workbench.action.terminal.focusNextPane"},
+    {"key": "alt+up", "command": "-workbench.action.terminal.focusPreviousPane"},
+    {"key": "alt+left", "command": "-workbench.action.terminal.focusPreviousPane"}
+]

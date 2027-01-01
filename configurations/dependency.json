@@ -1,0 +1,56 @@
+{
+    "Buckets": [
+        "extras",
+        ["hashcat", "$BucketUrl"]
+    ],
+
+    "Utilities": [
+        "aria2",
+        "7zip",
+        "dotnetsdk",
+        "wixtoolset"
+    ],
+
+    "Applications": [
+        "carapace",
+        "drawio",
+        "firacode",
+        "git",
+        "miktex",
+        "nu",
+        "perl",
+        "python314",
+        "uv",
+        "vscode",
+        "wezterm"
+    ],
+
+    "Packages": [
+        "ipykernel",
+        "grid2op",
+        "numba",
+        "lightsim2grid",
+        "networkx",
+        "tensorflow",
+        "tensorboard",
+        "keras",
+        "polars",
+        "matplotlib",
+        "l2rpn-baselines",
+        "cvxpy",
+        "$AgentUrl"
+    ],
+
+    "Extensions": [
+        "charliermarsh.ruff",
+        "james-yu.latex-workshop",
+        "ms-python.python",
+        "ms-toolsai.jupyter",
+        "ms-vsliveshare.vsliveshare"
+    ],
+
+    "Environments": [
+        "l2rpn_neurips_2020_track1_small_train_random_32",
+        "l2rpn_neurips_2020_track1_small_test_random_32"
+    ]
+}
