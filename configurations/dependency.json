@@ -35,10 +35,7 @@
         "tensorboard",
         "keras",
         "polars",
-        "matplotlib",
-        "l2rpn-baselines",
-        "cvxpy",
-        "$AgentUrl"
+        "matplotlib"
     ],
 
     "Extensions": [

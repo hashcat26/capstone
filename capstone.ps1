@@ -37,7 +37,6 @@ $LockFile = Join-Path $CapstoneRoot "uv.lock"
 
 $CapstoneUrl = "https://github.com/hashcat26/capstone.git"
 $BucketUrl = "https://github.com/hashcat26/bucket"
-$AgentUrl = "https://github.com/Grid2op/grid2op-milp-agent.git"
 $MirrorUrl = "https://mirror.freedif.org/CTAN/systems/win32/miktex/tm/packages"
 $BaseUrl = "https://raw.githubusercontent.com/hashcat26"
 $FileUrl = "capstone/master/configs/dependency.json"
@@ -64,8 +63,8 @@ Function Set-Directories {
         New-Item $CapstoneDir -ItemType "Directory" -Force | Out-Null
     }
 
-    (Get-Item $ConfigHome).Attributes += "Hidden"
-    (Get-Item $VenvHome).Attributes += "Hidden"
+    (Get-Item $ConfigHome -Force).Attributes = "Hidden"
+    (Get-Item $VenvHome -Force).Attributes = "Hidden"
 }
 
 Function Set-Dependencies {
@@ -78,7 +77,6 @@ Function Set-Dependencies {
 
     $DependencyText = Get-Content $DependencyFile -Raw
     $DependencyData = $DependencyText.Replace("`$BucketUrl", $BucketUrl)
-    $DependencyData = $DependencyData.Replace("`$AgentUrl", "git+$AgentUrl")
     $DependencyList = $DependencyData | ConvertFrom-Json
 
     $Script:BktList = $DependencyList.Buckets
@@ -463,7 +461,7 @@ Function Update-Components {
     Invoke-Expression "miktex packages update-package-database"
     Invoke-Expression "miktex packages update"
 
-    # Invoke-Expression "git pull --ff-only"
+    Invoke-Expression "git pull --ff-only"
 }
 
 Function Update-Configurations {
@@ -615,7 +613,7 @@ Function Initialize-Capstone {
     Install-Packages
     Install-Extensions
     Install-Document
-    # Install-Repository
+    Install-Repository
     Install-Environments
 
     Update-Configurations
@@ -639,7 +637,7 @@ Function Update-Capstone {
     Repair-Packages
     Repair-Extensions
     Repair-Document
-    # Repair-Repository
+    Repair-Repository
     Repair-Environments
 
     Update-Components
