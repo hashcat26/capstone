@@ -1,4 +1,4 @@
-# EEE 196 CAPSTONE PROJECT
+# EEE 196/199 CAPSTONE PROJECT
 Cascading-Failure Mitigation in Power Transmission Networks via Criticality-Weighted Physics-Guided Reinforcement Learning for Coordinated Line Switching and Generator Redispatch
 
 ## Initializing workspace:
@@ -17,12 +17,17 @@ powershell -c "./capstone.ps1"
 ```
 
 ## Additional commands:
-**Debug:** Tests the components and configurations without performing repairs.
+**Update:** Updates all components, dependencies, and the local Git repository.
+```
+powershell -c "./capstone.ps1 update"
+```
+
+**Debug:** Tests all components and configurations without performing repairs.
 ```
 powershell -c "./capstone.ps1 debug"
 ```
 
-**Remove:** Removes the components and configurations created by the script.
+**Remove:** Removes all components and configurations created by the script.
 ```
 powershell -c "./capstone.ps1 remove"
 ```
